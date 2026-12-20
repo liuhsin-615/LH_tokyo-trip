@@ -280,7 +280,6 @@ window.TRIP = {
       { id: "d-ticket", n: "限定車票", note: "只收現金" }
     ] }
   ],
-  shoppingNote: { title: "維多利亞的秘密：日本無店", text: "日本沒有 Victoria's Secret 門市，不用排進行程，需要的話要在台灣或網路上買。" },
 
   /* ---------------- 預約追蹤 ---------------- */
   bookings: [
