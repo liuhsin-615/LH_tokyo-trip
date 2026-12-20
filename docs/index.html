@@ -55,9 +55,21 @@ h2::before{content:"";width:12px;height:12px;border-radius:50%;background:#FFBBC
 .pf.on.pm{background:#FFBBCE;border-color:#E58BA6}.pf.on.pw{background:#FFE27A;border-color:#EFC94F}.pf.on.px{background:#E8DCCF;border-color:#B9A797}
 .pd{flex:none;width:11px;height:11px;border-radius:50%;border:2px solid}
 .pm .pd,.pd.pm{background:#FFBBCE;border-color:#884564}.pw .pd,.pd.pw{background:#FFE27A;border-color:#B8932A}.px .pd,.pd.px{background:#fff;border-color:#9A8576}
-.dh{border-radius:24px;border:2px solid;padding:14px 16px}
+.dh{border-radius:24px;border:2px solid;padding:10px 12px 10px 16px}
+.dhh,.acc{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:0;text-align:left;min-height:48px}
+.dhh .dtl{flex:1;min-width:0}
+.chev{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid rgba(104,82,66,.18);display:grid;place-items:center;transition:transform .3s ease}
+.chev svg.i{width:18px;height:18px}
+.open>.dhh .chev,.open>.acc .chev{transform:rotate(180deg)}
+.accbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.open>.accbody{grid-template-rows:1fr}
+.accin{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .3s}
+.open>.accbody>.accin{visibility:visible;transition-delay:0s}
+.maplist{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;background:#FFF0B3;border:2px solid #EFC94F;border-radius:999px;font-weight:900;font-size:16px;box-shadow:0 3px 0 #EFC94F;padding:6px 16px;text-align:center;line-height:1.35}
+.maplist.off{background:#fff;border-style:dashed;box-shadow:none;color:#7F6A5A}
+.maplist small{display:block;font-size:12px;font-weight:500}
 .stop{display:grid;grid-template-columns:44px 34px minmax(0,1fr);column-gap:8px;padding-bottom:14px;position:relative;list-style:none;scroll-margin-top:16px}
-.stop::before{content:"";position:absolute;left:55px;top:36px;bottom:-2px;width:3px;background:repeating-linear-gradient(to bottom,#E8DCCF 0 6px,transparent 6px 11px)}
+.stop::before{content:"";position:absolute;left:calc(44px + 8px + 17px - 1.5px);top:36px;bottom:-2px;width:3px;background:repeating-linear-gradient(to bottom,#E8DCCF 0 6px,transparent 6px 11px)}
 .stop:last-child::before{display:none}
 .stop.flash .sc{animation:flash 1.4s ease 2}
 @keyframes flash{50%{box-shadow:0 0 0 5px #FFE27A}}
@@ -90,7 +102,10 @@ h2::before{content:"";width:12px;height:12px;border-radius:50%;background:#FFBBC
 .tt{font-weight:700;font-size:16px}.row.on .tt{text-decoration:line-through;opacity:.62}
 .sub{display:block;font-size:13.5px;color:#7F6A5A}
 .code{display:inline-block;background:#FFBBCE;color:#5A2640;border-radius:999px;padding:0 10px;font-weight:900;font-size:14px;margin-left:4px}
-.grp{border-radius:24px;border:2px solid;padding:14px 12px 12px}
+.grp{border-radius:24px;border:2px solid;padding:6px 12px 6px}
+.grp .acc{padding:0 4px}
+.accttl{flex:1;font-size:19px;font-weight:900}
+.grp .accin>.row:last-child{margin-bottom:8px}
 .g0{background:#E3F1FD;border-color:#BCDDF7;box-shadow:0 3px 0 #BCDDF7}.g1{background:#FFF3F6;border-color:#FFCBD9;box-shadow:0 3px 0 #FFCBD9}.g2{background:#FFE6D4;border-color:#FFD0AE;box-shadow:0 3px 0 #FFD0AE}.g3{background:#FFF0B3;border-color:#EFD27A;box-shadow:0 3px 0 #EFD27A}.g4{background:#EFEAF9;border-color:#D9CBF2;box-shadow:0 3px 0 #D9CBF2}
 a.ml{border-bottom:2px dotted #5E9FD4;font-weight:700}
 .resetbtn{margin-top:18px;border:2px solid #E8DCCF;background:#fff;border-radius:999px;padding:4px 16px;font-size:14px;font-weight:700;min-height:40px}
@@ -130,6 +145,10 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var mapUrl = function (q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); };
+  function mapListBtn(d) {
+    if (d.mapList) return '<a class="maplist" href="' + esc(d.mapList) + '" target="_blank" rel="noopener">' + ic("pin") + '開啟當日地圖清單</a>';
+    return '<div class="maplist off" role="note">' + ic("pin") + '<span>開啟當日地圖清單<small>Day ' + d.id + '（' + esc(d.date) + '）清單網址還沒貼，請填在 data.js 的 mapList</small></span></div>';
+  }
   var searchUrl = function (q) { return "https://www.google.com/search?q=" + encodeURIComponent(q); };
   var mem = {};
   var store = {
@@ -158,6 +177,7 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     pin: '<path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
     back: '<path d="M10 6l-6 6 6 6M4 12h16"/>',
     plane: '<path d="M21 3L3 10l7 3 3 7z"/>',
+    chev: '<path d="M6 9l6 6 6-6"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
     tools: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
     atm: '<path d="M3 6h18v12H3zM3 10h18M12 13v3M10.5 14.5h3"/>',
@@ -173,7 +193,7 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
   $("#nav").innerHTML = TABS.map(function (t) { return '<a href="#' + t[0] + '" data-tab="' + t[0] + '" data-bg="' + t[3] + '"><b>' + ic(t[2]) + '</b>' + t[1] + '</a>'; }).join("");
 
   /* ---------- 狀態 ---------- */
-  var S = { day: 1, tgen: false, tool: "shop", pri: { must: true, want: true, maybe: true } };
+  var S = { dhOpen: false, open: {}, day: 1, tgen: false, tool: "shop", pri: { must: true, want: true, maybe: true } };
 
   /* ======================= 總覽 ======================= */
   function ticket(f, bg, bd) {
@@ -275,14 +295,19 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     var stops = d.items.map(function (it, i) { return S.pri[it.p || "must"] ? stopHTML(d, it, i) : ""; }).join("");
     $("#page-plan").innerHTML = '<h2 style="margin-top:6px">每日行程</h2><div class="dscroll" id="dscroll">' + chips + '</div>' +
       '<div class="pfs" role="group" aria-label="依優先順序篩選">' + filt + '</div>' +
-      '<section class="dh" style="background:' + c[0] + ';border-color:' + c[1] + ';box-shadow:0 3px 0 ' + c[1] + '"><span class="cap" style="background:#fff;border-color:rgba(104,82,66,.18)">Day ' + d.id + '　' + esc(d.date) + '（' + esc(d.wk) + '）</span>' +
-      '<h3 style="margin:6px 0 0;font-size:23px;font-weight:900;line-height:1.35">' + esc(d.title) + '</h3>' +
-      '<div style="margin-top:10px;background:#D6E6F2;color:#2D5F8A;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.55;font-weight:500">' + esc(d.transit) + ' <a href="#transit/day-' + d.id + '" style="font-weight:900;text-decoration:underline">看這天的交通</a></div>' +
-      (d.alert ? '<div style="margin-top:8px;background:#FFE6D4;color:#8F4A1B;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.55;font-weight:700">' + esc(d.alert) + '</div>' : "") + '</section>' +
+      '<section class="dh' + (S.dhOpen ? " open" : "") + '" style="background:' + c[0] + ';border-color:' + c[1] + ';box-shadow:0 3px 0 ' + c[1] + '">' +
+      '<button type="button" class="dhh" aria-expanded="' + !!S.dhOpen + '" aria-label="展開或收合當日簡介"><span class="dtl"><span class="cap" style="background:#fff;border-color:rgba(104,82,66,.18)">Day ' + d.id + '　' + esc(d.date) + '（' + esc(d.wk) + '）</span>' +
+      '<h3 style="margin:2px 0 0;font-size:22px;font-weight:900;line-height:1.35">' + esc(d.title) + '</h3></span><span class="chev">' + ic("chev") + '</span></button>' +
+      '<div class="accbody"><div class="accin"><div style="padding:4px 4px 6px 0">' +
+      '<div style="background:#D6E6F2;color:#2D5F8A;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.55;font-weight:500">' + esc(d.transit) + ' <a href="#transit/day-' + d.id + '" style="font-weight:900;text-decoration:underline">看這天的交通</a></div>' +
+      (d.alert ? '<div style="margin-top:8px;background:#FFE6D4;color:#8F4A1B;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.55;font-weight:700">' + esc(d.alert) + '</div>' : "") + '</div></div></div></section>' +
+      mapListBtn(d) +
       (stops ? '<ol style="margin:16px 0 0;padding:0">' + stops + '</ol>' : '<div style="text-align:center;padding:24px;border:2px dashed #E8DCCF;border-radius:20px;margin-top:16px">這天沒有符合篩選的景點，點上方優先順序可以打開。</div>');
     var sel = $("#dscroll .sel"); if (sel && sel.scrollIntoView) { var box = $("#dscroll"); box.scrollLeft = sel.offsetLeft - 16; }
   }
   $("#page-plan").addEventListener("click", function (e) {
+    var h = e.target.closest("button.dhh");
+    if (h) { var sec = h.parentNode, o = !sec.classList.contains("open"); sec.classList.toggle("open", o); h.setAttribute("aria-expanded", o); S.dhOpen = o; return; }
     var b = e.target.closest("button.dc"); if (b) { S.day = +b.dataset.day; S.tgen = false; location.hash = "#plan/" + S.day; return; }
     b = e.target.closest("button.pf"); if (b) { S.pri[b.dataset.pri] = !S.pri[b.dataset.pri]; renderPlan(); }
   });
@@ -350,7 +375,7 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
         '<h3 style="margin:6px 0 0;font-size:23px;font-weight:900;line-height:1.35">' + esc(d.title) + '</h3>' +
         '<div style="margin-top:10px;background:#D6E6F2;color:#2D5F8A;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.55;font-weight:500">' + esc(d.transit) + '</div>' +
         (d.alert ? '<div style="margin-top:8px;background:#FFE6D4;color:#8F4A1B;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.55;font-weight:700">' + esc(d.alert) + '</div>' : "") + '</section>' +
-        (d.myMap ? '<a href="' + esc(d.myMap) + '" target="_blank" rel="noopener" style="margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;background:#FFF0B3;border:2px solid #EFC94F;border-radius:999px;font-weight:900;font-size:16px;box-shadow:0 3px 0 #EFC94F;padding:6px 16px">' + ic("pin") + '開啟當天 My Maps 地圖</a>' : "") +
+        mapListBtn(d) +
         '<h2 style="margin:28px 0 12px">一段一段怎麼搭</h2><ol style="list-style:none;margin:0;padding:0;display:grid;gap:10px">' + legs + '</ol>' +
         (cards ? '<h2 style="margin:32px 0 14px">這天會用到</h2><section style="display:grid;gap:22px">' + cards + '</section>' : "") +
         '<a class="how" style="margin-top:22px;padding:2px 14px 2px 10px" href="#plan/' + d.id + '">' + ic("plan") + '回 Day ' + d.id + ' 行程</a>';
@@ -378,7 +403,8 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
           '<div class="tt" style="display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px"><a class="ml" href="' + mapUrl(i.q) + '" target="_blank" rel="noopener">' + esc(i.n) + '</a><span class="cap c-lv" style="padding:0 10px;font-size:12.5px">' + esc(i.date) + '</span>' + (i.extra ? '<span class="cap c-lm" style="padding:0 10px;font-size:12.5px">建議加訂</span>' : "") + '</div><span class="sub">' + esc(i.note) + '</span>';
         return '<div class="row' + (on ? " on" : "") + '"><button class="hit" type="button" data-key="' + kind + '" data-id="' + i.id + '" aria-pressed="' + on + '" aria-label="' + (isShop ? "標記已買：" : "標記已訂：") + esc(i.n) + '"><span class="ck' + (on ? " on" : "") + '"></span></button><div class="tx">' + text + '</div></div>';
       }).join("");
-      return '<div class="grp g' + gcs[gi % gcs.length] + '"><div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px"><h3 style="margin:0;font-size:19px;font-weight:900">' + esc(g.title) + '</h3><span class="cap c-wh">' + n + '/' + g.items.length + '</span></div>' + rows + '</div>';
+      var key = kind + ":" + gi, open = !!S.open[key];
+      return '<div class="grp g' + gcs[gi % gcs.length] + (open ? " open" : "") + '" data-key="' + key + '"><button type="button" class="acc" aria-expanded="' + open + '"><span class="accttl">' + esc(g.title) + '</span><span class="cap c-wh">' + n + '/' + g.items.length + '</span><span class="chev">' + ic("chev") + '</span></button><div class="accbody"><div class="accin">' + rows + '</div></div></div>';
     }).join("");
     var pct = total ? Math.round(got / total * 100) : 0;
     var head = isShop ?
@@ -388,6 +414,8 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     $("#toolbody").innerHTML = head + '<section style="display:grid;gap:18px;margin-top:20px">' + groups + '</section>' + vs + '<button class="resetbtn" type="button" data-reset="' + kind + '">清除全部打勾</button>';
   }
   document.addEventListener("click", function (e) {
+    var ac = e.target.closest("button.acc");
+    if (ac) { var g = ac.parentNode, o = !g.classList.contains("open"); g.classList.toggle("open", o); ac.setAttribute("aria-expanded", o); S.open[g.dataset.key] = o; return; }
     var b = e.target.closest("button.hit[data-key]");
     if (b) { var set = store.get(b.dataset.key, {}); if (set[b.dataset.id]) delete set[b.dataset.id]; else set[b.dataset.id] = 1; store.set(b.dataset.key, set); var y = window.scrollY; renderChecklist(b.dataset.key); window.scrollTo(0, y); return; }
     b = e.target.closest("[data-reset]"); if (b) { store.set(b.dataset.reset, {}); renderChecklist(b.dataset.reset); }
