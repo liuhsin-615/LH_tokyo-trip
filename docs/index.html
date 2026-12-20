@@ -3,449 +3,395 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFBEE">
 <title>東京 8 日 7 夜自由行手冊</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #FFFBEE; --card: #FFFFFF; --line: #E8DCCF; --ink: #685242; --ink-soft: #7F6A5A;
-  --pink-bg: #FFF3F6; --pink: #FFCBD9; --pink-2: #FFBBCE; --pink-fg: #884564;
-  --apricot-bg: #FFE6D4; --peach: #FFB27A; --apricot-fg: #8F4A1B;
-  --lemon: #FFE27A; --gold: #EFC94F; --lemon-fg: #6F5600; --lemon-bg: #FFF6CC;
-  --sky-bg: #D6E6F2; --sky: #5E9FD4; --sky-fg: #2D5F8A;
-  --lav: #D9CBF2; --lav-fg: #685A8E; --lav-bg: #EEE7FA;
-  --shadow: 0 2px 0 var(--line);
-  --radius: 20px;
-  --font: "Zen Maru Gothic", "Noto Sans TC", "PingFang TC", "Hiragino Maru Gothic ProN", "Microsoft JhengHei", system-ui, sans-serif;
-}
-:root[data-theme="dark"] {
-  --bg: #2A211A; --card: #382C23; --line: #54463A; --ink: #F3E6D8; --ink-soft: #C4AF9E;
-  --pink-bg: #47303B; --pink: #7A4A5E; --pink-2: #9A5C75; --pink-fg: #FFCBD9;
-  --apricot-bg: #4B3526; --peach: #FFB27A; --apricot-fg: #FFD0AE;
-  --lemon: #FFE27A; --gold: #EFC94F; --lemon-fg: #FFE9A0; --lemon-bg: #4A4121;
-  --sky-bg: #28404F; --sky: #7DB6E4; --sky-fg: #BFDDF3;
-  --lav: #5A4E7E; --lav-fg: #E0D5F7; --lav-bg: #3D3557;
-  --shadow: 0 2px 0 #1F1812;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.7; }
-a { color: inherit; }
-button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; border-radius: 8px; }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+body{margin:0;background:#FFFBEE;font-family:"Zen Maru Gothic","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#685242;line-height:1.65;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html[data-theme="dark"]{filter:invert(1) hue-rotate(180deg);background:#FFFBEE}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #5E9FD4;outline-offset:2px;border-radius:10px}
+svg.i{width:22px;height:22px;fill:none;stroke:#685242;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.shell{max-width:560px;margin:0 auto;padding:0 16px calc(120px + env(safe-area-inset-bottom))}
+.cap{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:2px 12px;border-radius:999px;line-height:1.6;border:1.5px solid transparent}
+.c-pk{background:#FFF3F6;color:#884564;border-color:#FFCBD9}.c-ap{background:#FFE6D4;color:#8F4A1B;border-color:#FFB27A}.c-lm{background:#FFF6CC;color:#6F5600;border-color:#EFC94F}
+.c-sk{background:#D6E6F2;color:#2D5F8A;border-color:#5E9FD4}.c-lv{background:#EFEAF9;color:#685A8E;border-color:#D9CBF2}.c-wh{background:#fff;border-color:#E8DCCF}
+h2{margin:0 0 12px;font-size:21px;font-weight:900;display:flex;align-items:center}
+h2::before{content:"";width:12px;height:12px;border-radius:50%;background:#FFBBCE;box-shadow:14px 0 0 #FFE27A,28px 0 0 #D6E6F2;margin-right:42px}
+.tape{position:absolute;height:22px;border-radius:3px;opacity:.9}
+.top{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 0 8px}
+.brand{font-weight:900;font-size:17px;display:flex;align-items:center;gap:8px}
+.themebtn{border:2px solid #E8DCCF;background:#fff;border-radius:999px;font-size:14px;font-weight:700;padding:3px 14px}
+.page{display:none}.page.on{display:block}
 
-/* ---------- 頂部列 ---------- */
-.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 2px solid var(--line); padding-top: env(safe-area-inset-top); }
-.top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0 6px; }
-.brand { font-weight: 900; font-size: 18px; letter-spacing: .02em; margin: 0; }
-.theme-btn { border: 2px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: 14px; box-shadow: var(--shadow); transition: transform .15s; }
-.theme-btn:active { transform: translateY(2px); box-shadow: none; }
-.tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 10px; scrollbar-width: none; }
-.tabs::-webkit-scrollbar { display: none; }
-.tab { flex: 0 0 auto; border: 2px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 16px; font-weight: 700; font-size: 15px; text-decoration: none; transition: background .15s, transform .15s; }
-.tab:hover { background: var(--pink-bg); }
-.tab[aria-current="page"] { background: var(--pink-2); border-color: var(--pink-fg); color: #5A2640; box-shadow: 0 2px 0 var(--pink-fg); }
-:root[data-theme="dark"] .tab[aria-current="page"] { color: #FFF3F6; background: #8A4F68; }
+/* 底部導覽列（固定在螢幕最下面）*/
+.nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:560px;z-index:30;display:flex;background:#fff;border-top:2px solid #E8DCCF;border-radius:24px 24px 0 0;padding:8px 6px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(104,82,66,.08)}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;min-height:52px}
+.nav a b{width:48px;height:30px;border-radius:999px;display:grid;place-items:center;transition:background .2s}
+.nav a.on{font-weight:900}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:29;display:none;align-items:center;gap:6px;background:#FFF0B3;border:2px solid #EFC94F;border-radius:999px;padding:8px 18px;font-weight:900;box-shadow:0 3px 0 #EFC94F,0 8px 18px rgba(104,82,66,.18);min-height:44px;white-space:nowrap}
+.fab.on{display:inline-flex}
 
-main { padding: 20px 0 72px; }
-.page { display: none; }
-.page.on { display: block; }
-h2.sec { font-size: 22px; font-weight: 900; margin: 28px 0 12px; }
-.lead { color: var(--ink-soft); margin: 0 0 14px; }
+/* 首頁 */
+.hero h1{margin:2px 0 0;font-size:56px;line-height:1.2;font-weight:900;color:#E4738F;letter-spacing:.02em}
+.ticket{position:relative;border:2px solid;border-radius:22px;overflow:hidden}
+.ticket .cut{position:relative;border-top:2.5px dashed;margin:0 10px}
+.ticket .cut i{position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:#FFFBEE;border:2px solid}
+.ticket .cut i:first-child{left:-21px}.ticket .cut i:last-child{right:-21px}
+.pbar{height:16px;background:#fff;border-radius:99px;padding:3px}
+.pbar i{display:block;height:100%;border-radius:99px;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.45) 0 6px,transparent 6px 12px);transition:width .35s}
 
-/* ---------- 卡片共用 ---------- */
-.card { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
-.grid { display: grid; gap: 14px; }
-.g2 { grid-template-columns: repeat(2, 1fr); }
-.g3 { grid-template-columns: repeat(3, 1fr); }
-.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; padding: 1px 10px; border-radius: 999px; line-height: 1.7; border: 1.5px solid transparent; }
-.c-pink { background: var(--pink-bg); color: var(--pink-fg); border-color: var(--pink); }
-.c-apricot { background: var(--apricot-bg); color: var(--apricot-fg); border-color: var(--peach); }
-.c-lemon { background: var(--lemon-bg); color: var(--lemon-fg); border-color: var(--gold); }
-.c-sky { background: var(--sky-bg); color: var(--sky-fg); border-color: var(--sky); }
-.c-lav { background: var(--lav-bg); color: var(--lav-fg); border-color: var(--lav); }
-.c-plain { background: var(--card); color: var(--ink-soft); border-color: var(--line); }
-.maplink { font-weight: 700; text-decoration: none; border-bottom: 2px dotted var(--sky); }
-.maplink:hover { background: var(--sky-bg); }
-.pin { font-size: .85em; margin-left: 2px; }
+/* 行程 */
+.dscroll{display:flex;gap:10px;overflow-x:auto;padding:6px 16px 10px;margin:0 -16px;scrollbar-width:none}
+.dscroll::-webkit-scrollbar{display:none}
+.dc{flex:none;width:78px;border-radius:18px;border:2px solid;padding:6px 4px;text-align:center;line-height:1.3;font-size:14px;transition:transform .15s}
+.dc b{display:block;font-size:15px}.dc.sel{border-color:#685242;box-shadow:0 3px 0 #685242!important;transform:translateY(-2px)}
+.pfs{display:flex;gap:6px;margin:6px 0 14px}
+.pf{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:2px solid #E8DCCF;background:#fff;border-radius:999px;padding:3px 6px;font-weight:700;font-size:clamp(11.5px,3.3vw,13.5px);min-height:38px;white-space:nowrap}
+.pf.on.pm{background:#FFBBCE;border-color:#E58BA6}.pf.on.pw{background:#FFE27A;border-color:#EFC94F}.pf.on.px{background:#E8DCCF;border-color:#B9A797}
+.pd{flex:none;width:11px;height:11px;border-radius:50%;border:2px solid}
+.pm .pd,.pd.pm{background:#FFBBCE;border-color:#884564}.pw .pd,.pd.pw{background:#FFE27A;border-color:#B8932A}.px .pd,.pd.px{background:#fff;border-color:#9A8576}
+.dh{border-radius:24px;border:2px solid;padding:14px 16px}
+.stop{display:grid;grid-template-columns:44px 34px minmax(0,1fr);column-gap:8px;padding-bottom:14px;position:relative;list-style:none;scroll-margin-top:16px}
+.stop::before{content:"";position:absolute;left:55px;top:36px;bottom:-2px;width:3px;background:repeating-linear-gradient(to bottom,#E8DCCF 0 6px,transparent 6px 11px)}
+.stop:last-child::before{display:none}
+.stop.flash .sc{animation:flash 1.4s ease 2}
+@keyframes flash{50%{box-shadow:0 0 0 5px #FFE27A}}
+.when{text-align:right;font-weight:900;font-size:12.5px;color:#7F6A5A;padding-top:6px;line-height:1.3}
+.kd{width:34px;height:34px;border-radius:50%;border:2.5px solid;display:grid;place-items:center;background:#fff;z-index:1}
+.kd svg.i{width:18px;height:18px}
+.pm .kd{border-color:#FFBBCE;background:#FFF3F6}.pw .kd{border-color:#EFC94F;background:#FFF6CC}.px .kd{border-color:#E8DCCF}
+.sc{background:#fff;border:2px solid #E8DCCF;border-left-width:6px;border-radius:18px;padding:10px 12px;box-shadow:0 2px 0 #E8DCCF;min-width:0}
+.pm .sc{border-left-color:#FFBBCE}.pw .sc{border-left-color:#EFC94F}
+.nm{font-weight:900;font-size:16.5px;line-height:1.45;border-bottom:2px dotted #5E9FD4;overflow-wrap:anywhere}
+.spot{display:inline-block;background:#D6E6F2;color:#2D5F8A;border-radius:999px;padding:0 12px;font-size:13.5px;font-weight:700}
+.how{display:inline-flex;align-items:center;gap:5px;background:#fff;border:2px solid #5E9FD4;color:#2D5F8A;border-radius:999px;padding:2px 12px 2px 8px;font-weight:900;font-size:13px;min-height:32px;box-shadow:0 2px 0 #A9CBE4}
+.how svg.i{width:16px;height:16px;stroke:#2D5F8A}
+.how:active{transform:translateY(2px);box-shadow:none}
 
-/* ---------- 總覽 hero ---------- */
-.hero { position: relative; background: var(--pink-bg); border: 2px solid var(--pink); border-radius: 28px; padding: 28px 22px 24px; overflow: hidden; }
-.hero h2 { margin: 0; font-size: clamp(34px, 8vw, 62px); line-height: 1.12; font-weight: 900; color: #FFF; -webkit-text-stroke: 0; text-shadow: 3px 3px 0 var(--pink-fg), 5px 5px 0 var(--pink-2); letter-spacing: .02em; }
-:root[data-theme="dark"] .hero h2 { color: #FFF3F6; text-shadow: 3px 3px 0 #9A5C75; }
-.hero p { margin: 14px 0 0; color: var(--pink-fg); font-weight: 700; }
-.countdown { margin-top: 20px; background: var(--lemon); border: 2px solid var(--gold); border-radius: 22px; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; color: #5E4800; box-shadow: 0 3px 0 var(--gold); transform: rotate(-1deg); }
-.cd-main { font-weight: 900; font-size: clamp(26px, 6vw, 40px); line-height: 1.1; }
-.cd-main b { font-size: 1.6em; }
-.cd-units { display: flex; gap: 8px; }
-.cd-u { background: #FFF6CC; border-radius: 12px; min-width: 56px; text-align: center; padding: 2px 6px; font-weight: 900; font-size: 20px; line-height: 1.3; color: #5E4800; }
-.cd-u small { display: block; font-size: 11px; font-weight: 700; }
-.deco { position: absolute; font-size: 28px; opacity: .9; user-select: none; pointer-events: none; }
+/* 交通 */
+.back{display:flex;align-items:center;gap:8px;background:#FFF0B3;border:2px solid #EFC94F;border-radius:20px;padding:10px 16px;font-weight:900;box-shadow:0 3px 0 #EFC94F;margin-bottom:16px;min-height:48px}
+.tcard{position:relative;border:2px solid;border-radius:24px;padding:16px 18px;scroll-margin-top:12px}
+.tcard.hl,.dtr.hl{animation:hl 1.4s ease 2}
+@keyframes hl{50%{box-shadow:0 0 0 6px #FFE27A}}
+.dtr{border:2px solid;border-radius:18px;padding:10px 14px;scroll-margin-top:12px}
 
-/* ---------- 機票 ---------- */
-.ticket { position: relative; background: var(--sky-bg); border: 2px solid var(--sky); border-radius: 22px; padding: 16px 18px 16px 22px; display: grid; gap: 4px; }
-.ticket.back { background: var(--lav-bg); border-color: var(--lav); }
-.ticket::before, .ticket::after { content: ""; position: absolute; left: -2px; width: 14px; height: 14px; background: var(--bg); border: 2px solid var(--sky); border-radius: 50%; transform: translateX(-60%); }
-.ticket.back::before, .ticket.back::after { border-color: var(--lav); }
-.ticket::before { top: 28%; } .ticket::after { top: 62%; }
-.tk-dir { font-weight: 900; font-size: 15px; }
-.tk-time { font-size: 40px; font-weight: 900; line-height: 1.1; }
-.tk-time small { font-size: 16px; font-weight: 700; margin-left: 6px; }
-.tk-place { font-weight: 700; }
-.tk-note { color: var(--ink-soft); font-size: 14px; }
+/* 購物／預約 */
+.ck{width:28px;height:28px;border-radius:10px;border:2.5px solid #5E9FD4;background:#fff;position:relative;display:block;transition:background .15s,transform .2s}
+.ck.on{background:#5E9FD4;transform:scale(1.08)}.ck.on::after{content:"";position:absolute;left:8px;top:2px;width:7px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.hit{width:44px;height:44px;flex:none;border:0;background:none;padding:0;display:grid;place-items:center;border-radius:12px}
+.row{display:flex;gap:2px;align-items:flex-start;background:#fff;border:2px solid #E8DCCF;border-radius:16px;padding:2px 12px 2px 2px;margin-top:8px}
+.row.on{background:#D6E6F2;border-color:#A9CBE4}
+.row .tx{padding:8px 0;min-width:0;flex:1;line-height:1.5}
+.tt{font-weight:700;font-size:16px}.row.on .tt{text-decoration:line-through;opacity:.62}
+.sub{display:block;font-size:13.5px;color:#7F6A5A}
+.code{display:inline-block;background:#FFBBCE;color:#5A2640;border-radius:999px;padding:0 10px;font-weight:900;font-size:14px;margin-left:4px}
+.grp{border-radius:24px;border:2px solid;padding:14px 12px 12px}
+.g0{background:#E3F1FD;border-color:#BCDDF7;box-shadow:0 3px 0 #BCDDF7}.g1{background:#FFF3F6;border-color:#FFCBD9;box-shadow:0 3px 0 #FFCBD9}.g2{background:#FFE6D4;border-color:#FFD0AE;box-shadow:0 3px 0 #FFD0AE}.g3{background:#FFF0B3;border-color:#EFD27A;box-shadow:0 3px 0 #EFD27A}.g4{background:#EFEAF9;border-color:#D9CBF2;box-shadow:0 3px 0 #D9CBF2}
+a.ml{border-bottom:2px dotted #5E9FD4;font-weight:700}
+.resetbtn{margin-top:18px;border:2px solid #E8DCCF;background:#fff;border-radius:999px;padding:4px 16px;font-size:14px;font-weight:700;min-height:40px}
 
-.alert { background: var(--apricot-bg); border: 2px dashed var(--peach); border-radius: var(--radius); padding: 16px 18px; }
-.alert h3 { margin: 0 0 4px; font-size: 18px; }
-.alert ul { margin: 6px 0 0; padding-left: 20px; }
-.alert .range { display: inline-block; background: var(--peach); color: #4A2308; font-weight: 900; padding: 0 12px; border-radius: 999px; margin-bottom: 4px; }
-
-.daygrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.daybtn { text-align: left; border: 2px solid var(--line); background: var(--card); border-radius: 16px; padding: 10px 12px; box-shadow: var(--shadow); text-decoration: none; display: block; transition: transform .15s, border-color .15s; }
-.daybtn:hover { transform: translateY(-2px); border-color: var(--pink-2); }
-.daybtn b { display: block; font-size: 13px; color: var(--pink-fg); }
-.daybtn span { font-weight: 700; font-size: 14px; line-height: 1.4; display: block; }
-.prog { height: 12px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 6px; }
-.prog i { display: block; height: 100%; background: var(--sky); border-radius: 99px; transition: width .35s; }
-
-/* ---------- 行程 ---------- */
-.bar { display: grid; gap: 10px; margin-bottom: 14px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.pick { border: 2px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: 14px; transition: transform .15s, background .15s; }
-.pick:active { transform: scale(.95); }
-.pick[aria-pressed="true"] { background: var(--lemon); border-color: var(--gold); color: #5E4800; }
-.pick.p-must[aria-pressed="true"] { background: var(--pink-2); border-color: var(--pink-fg); color: #5A2640; }
-.pick.p-maybe[aria-pressed="true"] { background: var(--line); border-color: var(--ink-soft); color: var(--ink); }
-.pick.day[aria-pressed="true"] { background: var(--lav); border-color: var(--lav-fg); color: #3F3363; }
-:root[data-theme="dark"] .pick.p-must[aria-pressed="true"] { color: #FFF3F6; background: #8A4F68; }
-:root[data-theme="dark"] .pick.day[aria-pressed="true"] { color: #F3EDFF; }
-:root[data-theme="dark"] .pick.p-maybe[aria-pressed="true"] { color: var(--ink); }
-.pick:not([aria-pressed="true"]) { opacity: .85; }
-
-.dayhead { background: var(--lav-bg); border: 2px solid var(--lav); border-radius: var(--radius); padding: 16px 18px; margin: 18px 0 8px; }
-.dayhead h3 { margin: 0; font-size: 22px; font-weight: 900; color: var(--lav-fg); }
-.dayhead .meta { font-weight: 700; color: var(--lav-fg); font-size: 14px; }
-.dayhead p { margin: 8px 0 0; font-size: 14.5px; }
-.dayhead .tr { background: var(--sky-bg); color: var(--sky-fg); border-radius: 12px; padding: 6px 12px; margin-top: 10px; display: block; }
-.dayhead .warn { background: var(--apricot-bg); color: var(--apricot-fg); border-radius: 12px; padding: 6px 12px; margin-top: 8px; display: block; font-weight: 700; }
-
-.timeline { list-style: none; margin: 0; padding: 8px 0 0; position: relative; }
-.stop { position: relative; display: grid; grid-template-columns: 64px 36px 1fr; column-gap: 8px; padding-bottom: 16px; }
-.stop::before { content: ""; position: absolute; left: calc(64px + 8px + 17px); top: 36px; bottom: -2px; width: 3px; background: repeating-linear-gradient(to bottom, var(--line) 0 6px, transparent 6px 11px); }
-.stop:last-child::before { display: none; }
-.when { text-align: right; font-weight: 900; font-size: 13px; color: var(--ink-soft); padding-top: 6px; line-height: 1.3; }
-.dot { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; border: 2.5px solid; background: var(--card); z-index: 1; }
-.p-must .dot { border-color: var(--pink-2); background: var(--pink-bg); }
-.p-want .dot { border-color: var(--gold); background: var(--lemon-bg); }
-.p-maybe .dot { border-color: var(--line); background: var(--card); }
-.stop-card { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 10px 14px; box-shadow: var(--shadow); min-width: 0; }
-.p-must .stop-card { border-left: 6px solid var(--pink-2); }
-.p-want .stop-card { border-left: 6px solid var(--gold); }
-.p-maybe .stop-card { border-left: 6px solid var(--line); }
-.stop-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-weight: 900; font-size: 17px; line-height: 1.45; }
-.stop-title .nm { overflow-wrap: anywhere; }
-.stop-note { margin: 2px 0 0; font-size: 14.5px; }
-.spots { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.spots a { display: inline-block; background: var(--sky-bg); color: var(--sky-fg); border-radius: 999px; padding: 0 12px; font-size: 14px; font-weight: 700; text-decoration: none; }
-.spots a:hover { text-decoration: underline; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.empty { text-align: center; color: var(--ink-soft); padding: 24px; border: 2px dashed var(--line); border-radius: var(--radius); }
-
-/* ---------- 交通 ---------- */
-.tcard { border-top: 8px solid var(--sky); }
-.tcard.pink { border-top-color: var(--pink-2); } .tcard.lav { border-top-color: var(--lav); } .tcard.peach { border-top-color: var(--peach); }
-.tcard h3 { margin: 0 0 6px; font-size: 18px; font-weight: 900; }
-.tcard ul { margin: 0; padding-left: 20px; }
-.tcard li { margin: 3px 0; }
-.tcard .links { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
-.daytr { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; }
-.daytr dt { font-weight: 900; color: var(--pink-fg); }
-.daytr dd { margin: 0 0 6px; }
-
-/* ---------- 清單（購物/預約）---------- */
-.group h3 { margin: 0 0 8px; font-size: 19px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
-.group h3 .cnt { margin-left: auto; font-size: 13px; }
-.group.pink { background: var(--pink-bg); border-color: var(--pink); }
-.group.apricot { background: var(--apricot-bg); border-color: var(--peach); }
-.group.lemon { background: var(--lemon-bg); border-color: var(--gold); }
-.group.lav { background: var(--lav-bg); border-color: var(--lav); }
-.group.sky { background: var(--sky-bg); border-color: var(--sky); }
-.todo { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.todo label { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 8px 12px; cursor: pointer; transition: background .15s; }
-.todo input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.box { width: 26px; height: 26px; border-radius: 9px; border: 2.5px solid var(--sky); background: var(--card); display: grid; place-items: center; color: transparent; font-weight: 900; font-size: 16px; transition: background .15s, transform .2s; margin-top: 1px; }
-.todo input:checked + .box { background: var(--sky); color: #fff; transform: scale(1.08); }
-.todo input:focus-visible + .box { outline: 3px solid var(--pink-fg); outline-offset: 2px; }
-.todo label:has(input:checked) { background: var(--sky-bg); }
-.todo input:checked ~ .txt .tt { text-decoration: line-through; opacity: .65; }
-.tt { font-weight: 700; }
-.sub { font-size: 13.5px; color: var(--ink-soft); display: block; }
-.code { display: inline-block; background: var(--pink-2); color: #5A2640; border-radius: 999px; padding: 0 10px; font-weight: 900; margin-left: 4px; }
-:root[data-theme="dark"] .code { background: #8A4F68; color: #FFF3F6; }
-.vs { margin-top: 14px; border: 2px dashed var(--peach); background: var(--apricot-bg); border-radius: var(--radius); padding: 14px 16px; }
-.vs b { color: var(--apricot-fg); }
-.resetbtn { margin-top: 18px; border: 2px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 16px; font-size: 14px; font-weight: 700; }
-
-/* ---------- 匯率 ---------- */
-.fx { display: grid; gap: 14px; }
-.fx label { display: block; font-weight: 700; margin-bottom: 4px; }
-.fx input { width: 100%; font: inherit; font-size: 26px; font-weight: 900; padding: 8px 14px; border-radius: 16px; border: 2.5px solid var(--line); background: var(--card); color: var(--ink); }
-.fx input:focus { border-color: var(--sky); outline: none; box-shadow: 0 0 0 3px var(--sky-bg); }
-.fx .swap { justify-self: center; font-size: 24px; }
-.fx .rate input { font-size: 18px; max-width: 160px; }
-.quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-table.ref { width: 100%; border-collapse: collapse; }
-table.ref td { padding: 6px 4px; border-bottom: 2px dotted var(--line); font-weight: 700; }
-table.ref td:last-child { text-align: right; color: var(--sky-fg); }
-
-footer { text-align: center; color: var(--ink-soft); font-size: 13px; padding: 20px 16px 36px; }
-
-/* 單次進場動畫：只有首頁倒數貼紙會彈一下 */
-@keyframes pop { from { transform: rotate(-4deg) scale(.9); opacity: 0; } to { transform: rotate(-1deg) scale(1); opacity: 1; } }
-.countdown { animation: pop .5s cubic-bezier(.3,1.5,.5,1) both; }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
-
-/* ---------- RWD ---------- */
-@media (max-width: 820px) {
-  .g3 { grid-template-columns: repeat(2, 1fr); }
-  .daygrid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 600px) {
-  .g2, .g3 { grid-template-columns: 1fr; }
-  .stop { grid-template-columns: 44px 32px 1fr; column-gap: 6px; }
-  .stop::before { left: calc(44px + 6px + 15px); top: 32px; }
-  .dot { width: 32px; height: 32px; font-size: 15px; }
-  .when { font-size: 11.5px; }
-  .tk-time { font-size: 34px; }
-  .daytr { grid-template-columns: 1fr; }
-  .daytr dd { margin-bottom: 10px; }
-}
-@media print { .top, .resetbtn, .theme-btn { display: none; } .page { display: block !important; } }
+/* 匯率 */
+.fxin{display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid #EFC94F;border-radius:20px;padding:6px 14px}
+.fxin input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:30px;font-weight:900;color:#685242;padding:2px 0}
+.fxin:focus-within{box-shadow:0 0 0 4px #FFF0B3}
+.q{border:2px solid #EFD27A;background:#fff;border-radius:999px;padding:2px 14px;font-weight:700;font-size:14px;min-height:36px}
+.q:active{background:#FFE27A}
+.r0{background:#FFF3F6}.r1{background:#FFE6D4}.r2{background:#FFF0B3}.r3{background:#E6F7EE}
+footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="top-row">
-      <h1 class="brand">🌸 東京自由行手冊</h1>
-      <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深色或淺色版面">🌙 深色</button>
-    </div>
-    <nav class="tabs" id="tabs" aria-label="分頁"></nav>
-  </div>
-</header>
-
-<main class="wrap">
-  <section class="page" id="page-home" aria-label="總覽"></section>
-  <section class="page" id="page-plan" aria-label="每日行程"></section>
-  <section class="page" id="page-transit" aria-label="交通攻略"></section>
-  <section class="page" id="page-shop" aria-label="購物清單"></section>
-  <section class="page" id="page-book" aria-label="預約追蹤"></section>
-  <section class="page" id="page-fx" aria-label="匯率計算機"></section>
-</main>
-<footer>行程資料在 data.js，想改行程直接告訴 Claude。付款方式與營業時間請以現場為準。</footer>
+<div class="shell">
+  <header class="top">
+    <div class="brand" id="brand"></div>
+    <button class="themebtn" id="themeBtn" type="button" aria-label="切換深色或淺色版面">深色</button>
+  </header>
+  <main>
+    <section class="page" id="page-home" aria-label="總覽"></section>
+    <section class="page" id="page-plan" aria-label="每日行程"></section>
+    <section class="page" id="page-transit" aria-label="交通攻略"></section>
+    <section class="page" id="page-shop" aria-label="購物清單"></section>
+    <section class="page" id="page-book" aria-label="預約追蹤"></section>
+    <section class="page" id="page-fx" aria-label="匯率計算機"></section>
+  </main>
+  <footer>行程資料在 data.js。付款方式與營業時間請以現場為準。</footer>
+</div>
+<a class="fab" id="fab" href="#plan">返回行程</a>
+<nav class="nav" id="nav" aria-label="分頁"></nav>
 
 <script src="data.js"></script>
 <script>
 (function () {
   "use strict";
   var T = window.TRIP;
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var mapUrl = function (q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); };
-  var link = function (text, q, cls) { return '<a class="' + (cls || "maplink") + '" href="' + mapUrl(q) + '" target="_blank" rel="noopener noreferrer">' + esc(text) + '</a>'; };
-
-  /* ---- 本機儲存（localStorage 不能用時退回記憶體）---- */
   var mem = {};
   var store = {
     get: function (k, d) { try { var v = localStorage.getItem("tokyo27." + k); return v == null ? d : JSON.parse(v); } catch (e) { return k in mem ? mem[k] : d; } },
     set: function (k, v) { mem[k] = v; try { localStorage.setItem("tokyo27." + k, JSON.stringify(v)); } catch (e) {} }
   };
 
-  /* ---- 主題 ---- */
-  var root = document.documentElement, themeBtn = $("#themeBtn");
-  function applyTheme(t) { root.setAttribute("data-theme", t); themeBtn.textContent = t === "dark" ? "☀️ 淺色" : "🌙 深色"; }
-  applyTheme(store.get("theme", window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  /* ---------- 向量圖示（跟畫布設計稿同一套）---------- */
+  var IC = {
+    home: '<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/>',
+    plan: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',
+    train: '<path d="M7 3h10a2 2 0 012 2v9a3 3 0 01-3 3H8a3 3 0 01-3-3V5a2 2 0 012-2zM5 10h14M8.5 14h.01M15.5 14h.01M8 21l2-4M16 21l-2-4"/>',
+    bag: '<path d="M5 8h14l1 12H4zM9 8V6a3 3 0 016 0v2"/>',
+    list: '<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+    yen: '<path d="M6 4l6 8 6-8M12 12v9M7 14h10M7 18h10"/>',
+    torii: '<path d="M3 7h18M5 7v3m14-3v3M6 10h12M9 10v10m6-10v10M4 4.5c3 1 13 1 16 0"/>',
+    bowl: '<path d="M3 11h18a9 9 0 01-18 0zM8 4c0 1.5 1.5 1.5 1.5 3.5M13 4c0 1.5 1.5 1.5 1.5 3.5"/>',
+    castle: '<path d="M4 21V9h3V6h3v3h4V6h3v3h3v12zM10 21v-5h4v5"/>',
+    door: '<path d="M6 21V4h10l2 2v15M6 21h14M14 12h.01"/>',
+    bus: '<path d="M5 4h14a1 1 0 011 1v11H4V5a1 1 0 011-1zM4 11h16M7 20v-4m10 4v-4M8 14h.01M16 14h.01"/>',
+    tower: '<path d="M12 2v6M10 8h4l1 5H9zM8 22l3-9m5 9l-3-9M7 18h10"/>',
+    card: '<path d="M3 6h18v12H3zM3 10h18M7 15h4"/>',
+    warn: '<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/>',
+    sakura: '<path d="M12 3c2 2 2 5 0 8 3-1 6 0 7 3-2 2-5 2-7 0 0 3-2 6-5 7-1-3 0-6 3-7-3 0-5-2-5-5 3-1 5 0 7 2-1-3-1-6 0-8z"/>',
+    swap: '<path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/>',
+    pin: '<path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    back: '<path d="M10 6l-6 6 6 6M4 12h16"/>',
+    plane: '<path d="M21 3L3 10l7 3 3 7z"/>'
+  };
+  var ic = function (n, style) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"' + (style ? ' style="' + style + '"' : "") + '>' + IC[n] + '</svg>'; };
+  var KIND = { sight: "torii", food: "bowl", shop: "bag", station: "train", hotel: "home", fun: "castle" };
+  var DAYC = [["#FFF3F6", "#FFCBD9"], ["#FFE6D4", "#FFD0AE"], ["#FFF0B3", "#EFD27A"], ["#E6F7EE", "#BFE6D1"], ["#D6E6F2", "#A9CBE4"], ["#EFEAF9", "#D9CBF2"], ["#FFE8DF", "#FFC9B5"], ["#E3F1FD", "#BCDDF7"]];
+
+  /* ---------- 頂部與底部導覽 ---------- */
+  var TABS = [["home", "總覽", "home", "#FFBBCE"], ["plan", "行程", "plan", "#CDEFDD"], ["transit", "交通", "train", "#FFE27A"], ["shop", "購物", "bag", "#BCDDF7"], ["book", "預約", "list", "#D9CBF2"], ["fx", "匯率", "yen", "#FFD0AE"]];
+  $("#brand").innerHTML = ic("sakura", "fill:#FFBBCE") + "東京自由行手冊";
+  $("#nav").innerHTML = TABS.map(function (t) { return '<a href="#' + t[0] + '" data-tab="' + t[0] + '" data-bg="' + t[3] + '"><b>' + ic(t[2]) + '</b>' + t[1] + '</a>'; }).join("");
+
+  var themeBtn = $("#themeBtn"), root = document.documentElement;
+  function applyTheme(t) { root.setAttribute("data-theme", t); themeBtn.textContent = t === "dark" ? "淺色" : "深色"; }
+  applyTheme(store.get("theme", "light"));
   themeBtn.addEventListener("click", function () { var t = root.getAttribute("data-theme") === "dark" ? "light" : "dark"; applyTheme(t); store.set("theme", t); });
 
-  /* ---- 分頁 ---- */
-  var TABS = [["home", "🏠 總覽"], ["plan", "🗓️ 行程"], ["transit", "🚃 交通"], ["shop", "🛍️ 購物"], ["book", "📌 預約"], ["fx", "💴 匯率"]];
-  $("#tabs").innerHTML = TABS.map(function (t) { return '<a class="tab" href="#' + t[0] + '" data-tab="' + t[0] + '">' + t[1] + '</a>'; }).join("");
-  function route() {
-    var h = (location.hash || "#home").slice(1).split("/")[0];
-    if (!TABS.some(function (t) { return t[0] === h; })) h = "home";
-    $$(".page").forEach(function (p) { p.classList.toggle("on", p.id === "page-" + h); });
-    $$(".tab").forEach(function (a) { if (a.dataset.tab === h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-    if (h === "plan") { var d = (location.hash.split("/")[1]); if (d) { state.day = d === "all" ? "all" : +d; renderPlan(); } }
-    window.scrollTo(0, 0);
-  }
-  window.addEventListener("hashchange", route);
+  /* ---------- 狀態 ---------- */
+  var S = { day: 1, pri: { must: true, want: true, maybe: true }, origin: null, pendingStop: null };
+  S.origin = store.get("origin", null);
 
   /* ======================= 總覽 ======================= */
-  function ticket(f, cls) {
-    return '<div class="ticket ' + cls + '"><div class="tk-dir">' + (cls ? "🛬" : "🛫") + ' ' + esc(f.dir) + '　' + esc(f.date) + '</div>' +
-      '<div class="tk-time">' + esc(f.time) + '<small>' + esc(f.label) + '</small></div>' +
-      '<div class="tk-place">' + link(f.airport + "（" + f.code + " " + f.T + "）", f.q) + ' <span class="pin">📍</span></div>' +
-      '<div class="tk-note">' + esc(f.note) + '</div></div>';
+  function ticket(f, bg, bd) {
+    var back = f.dir === "回程";
+    return '<article class="ticket" style="background:' + bg + ';border-color:' + bd + ';box-shadow:0 3px 0 ' + bd + '">' +
+      '<div style="padding:12px 14px 10px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="cap" style="background:#fff;border-color:' + bd + '">' + esc(f.dir) + '</span><span style="font-weight:700;font-size:13px">' + esc(f.date.replace(/^\d+\//, "").replace("/", "/")) + '</span></div>' +
+      '<div style="font-size:34px;font-weight:900;line-height:1.2;margin-top:4px">' + esc(f.time) + '</div><div style="font-weight:700;font-size:14px;line-height:1.4">' + esc(f.label) + '<br>' + esc("成田 " + f.T) + '</div></div>' +
+      '<div class="cut" style="border-color:' + bd + '"><i style="border-color:' + bd + '"></i><i style="border-color:' + bd + '"></i></div>' +
+      '<div style="padding:8px 12px 12px"><span class="cap" style="background:#fff;border-color:' + bd + ';font-size:12.5px">' + (back ? "14:30 搭 N'EX" : "N'EX 約 80 分") + '</span></div></article>';
   }
+  function countDone(kind, ids) { var s = store.get(kind, {}); return ids.filter(function (i) { return s[i]; }).length; }
   function renderHome() {
     var h = T.hotel, c = T.crowd;
-    var daysHtml = T.days.map(function (d) {
-      return '<a class="daybtn" href="#plan/' + d.id + '"><b>Day ' + d.id + '　' + esc(d.date) + '（' + esc(d.wk) + '）</b><span>' + d.icon + ' ' + esc(d.title) + '</span></a>';
-    }).join("");
+    var bookIds = [], bookFirst = null, bset = store.get("book", {});
+    T.bookings.forEach(function (g) { g.items.forEach(function (i) { if (!i.extra) { bookIds.push(i.id); if (!bset[i.id] && !bookFirst) bookFirst = i; } }); });
+    var shopIds = [], grp = {};
+    T.shopping.forEach(function (g) { var ids = g.items.map(function (i) { return i.id; }); grp[g.id] = ids; shopIds = shopIds.concat(ids); });
+    var bd = countDone("book", bookIds), sd = countDone("shop", shopIds);
+    var pct = function (a, b) { return b ? Math.round(a / b * 100) : 0; };
     $("#page-home").innerHTML =
-      '<div class="hero"><span class="deco" style="right:14px;top:10px">🌸</span><span class="deco" style="right:56px;top:50px;font-size:20px">✨</span>' +
-      '<h2>東京<br>8 日 7 夜</h2><p>2027/1/6（三）– 1/13（三）自由行</p>' +
-      '<div class="countdown" id="cd" role="timer" aria-live="off"></div></div>' +
-      '<h2 class="sec">✈️ 航班</h2><div class="grid g2">' + ticket(T.flights[0], "") + ticket(T.flights[1], "back") + '</div>' +
-      '<h2 class="sec">🏨 住宿</h2><div class="card"><div style="font-size:20px;font-weight:900">' + link(h.name, h.q) + ' <span class="pin">📍</span></div>' +
-      '<p style="margin:4px 0">' + esc(h.stay) + '</p>' +
-      '<p style="margin:4px 0"><span class="chip c-sky">🚉 ' + esc(h.station) + '</span> ' + link("東新宿站地圖", h.stationQ) + '</p>' +
-      '<ul style="margin:8px 0 0;padding-left:20px">' + h.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul></div>' +
-      '<h2 class="sec">⚠️ 人潮提醒</h2><div class="alert"><span class="range">' + esc(c.range) + '</span><h3>' + esc(c.title) + '</h3><ul>' + c.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join("") + '</ul></div>' +
-      '<h2 class="sec">🗓️ 8 天一覽</h2><div class="daygrid">' + daysHtml + '</div>' +
-      '<h2 class="sec">✅ 準備進度</h2><div class="grid g2"><a class="card" style="text-decoration:none" href="#book"><b>預約</b><div id="pgBook"></div><div class="prog"><i id="pgBookBar"></i></div></a>' +
-      '<a class="card" style="text-decoration:none" href="#shop"><b>購物</b><div id="pgShop"></div><div class="prog"><i id="pgShopBar"></i></div></a></div>';
-    tickCountdown(); updateProgress();
-  }
-  var cdTimer;
-  function tickCountdown() {
-    var el = $("#cd"); if (!el) return;
-    var go = new Date(T.departAt).getTime(), end = new Date(T.endAt).getTime(), now = Date.now(), diff = go - now;
-    if (diff <= 0) { el.innerHTML = '<div class="cd-main">' + (now < end ? "🎉 旅程進行中" : "🏠 旅程結束，歡迎回家") + '</div>'; }
-    else {
-      var d = Math.floor(diff / 864e5), hh = Math.floor(diff % 864e5 / 36e5), m = Math.floor(diff % 36e5 / 6e4), s = Math.floor(diff % 6e4 / 1e3);
-      var u = function (n, l) { return '<div class="cd-u">' + String(n).padStart(2, "0") + '<small>' + l + '</small></div>'; };
-      el.innerHTML = '<div class="cd-main">🛫 還有 <b>' + d + '</b> 天出發</div><div class="cd-units">' + u(hh, "時") + u(m, "分") + u(s, "秒") + '</div>';
-    }
-    clearTimeout(cdTimer); cdTimer = setTimeout(tickCountdown, 1000);
+      '<section class="hero" style="margin-top:10px;padding:4px 4px 0"><div style="font-weight:700;font-size:15px;color:#7F6A5A">2027 自由行手冊</div>' +
+      '<h1>東京<br>8 日 7 夜</h1>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><span class="cap" style="background:#E6F7EE;border-color:#BFE6D1">1/6（三）出發</span><span class="cap" style="background:#E3F1FD;border-color:#BCDDF7">1/13（三）回家</span><span class="cap" style="background:#EFEAF9;border-color:#D9CBF2">自由行</span></div></section>' +
+      '<h2 style="margin-top:34px">航班</h2><section style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">' + ticket(T.flights[0], "#E3F1FD", "#BCDDF7") + ticket(T.flights[1], "#EFEAF9", "#D9CBF2") + '</section>' +
+      '<h2 style="margin-top:36px">住宿</h2><article style="position:relative;background:#FFE8DF;border:2px solid #FFC9B5;border-radius:24px;box-shadow:0 3px 0 #FFC9B5;padding:16px 18px">' +
+      '<div class="tape" style="width:64px;right:22px;top:-11px;background:#D6E6F2;transform:rotate(-4deg)"></div>' +
+      '<div style="display:flex;gap:12px;align-items:flex-start"><div style="width:46px;height:46px;border-radius:16px;background:#fff;display:grid;place-items:center;flex:none">' + ic("home", "width:26px;height:26px") + '</div>' +
+      '<div><div style="font-size:20px;font-weight:900;line-height:1.35">相鉄フレッサイン<br>東新宿駅前</div><div style="font-size:14px;margin-top:2px">1/6 入住　1/13 退房</div></div></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><span class="cap" style="background:#fff;border-color:#FFC9B5">7 晚</span><span class="cap" style="background:#D6E6F2;border-color:#A9CBE4">東新宿站 B2 出口，走 1 分</span></div>' +
+      '<a href="' + mapUrl(h.q) + '" target="_blank" rel="noopener" style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;background:#fff;border:2px solid #A9CBE4;border-radius:999px;font-weight:900;box-shadow:0 2px 0 #A9CBE4">' + ic("pin", "stroke:#2D5F8A") + '在 Google Maps 開啟</a></article>' +
+      '<h2 style="margin-top:40px">準備進度</h2><section style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">' +
+      '<a href="#book" style="display:block;background:#EFEAF9;border:2px solid #D9CBF2;border-radius:22px;box-shadow:0 3px 0 #D9CBF2;padding:12px 14px"><span class="cap" style="background:#fff;border-color:#D9CBF2;font-weight:900">預約</span>' +
+      '<div style="font-weight:900;font-size:26px;line-height:1.3;margin-top:4px">' + bd + ' <span style="font-size:14px;font-weight:700">/ ' + bookIds.length + ' 已訂</span></div>' +
+      '<div class="pbar"><i style="width:' + pct(bd, bookIds.length) + '%;background-color:#B9A3E3"></i></div>' +
+      '<div style="font-size:13px;margin-top:8px;line-height:1.45">' + (bookFirst ? "下一個：" + esc(bookFirst.n.replace(/（.*$/, "")) + "（" + esc(bookFirst.date) + "）" : "全部訂好了") + '</div></a>' +
+      '<a href="#shop" style="display:block;background:#FFF3F6;border:2px solid #FFCBD9;border-radius:22px;box-shadow:0 3px 0 #FFCBD9;padding:12px 14px"><span class="cap" style="background:#fff;border-color:#FFCBD9;font-weight:900">購物</span>' +
+      '<div style="font-weight:900;font-size:26px;line-height:1.3;margin-top:4px">' + sd + ' <span style="font-size:14px;font-weight:700">/ ' + shopIds.length + ' 已買</span></div>' +
+      '<div class="pbar"><i style="width:' + pct(sd, shopIds.length) + '%;background-color:#FF9DB8"></i></div>' +
+      '<div style="font-size:13px;margin-top:8px;line-height:1.45">口紅 ' + countDone("shop", grp.lipstick) + '/' + grp.lipstick.length + '　精品 ' + countDone("shop", grp.luxury) + '/' + grp.luxury.length + '</div></a></section>' +
+      '<section style="margin-top:40px;background:#FFE6D4;border:2.5px dashed #FFB27A;border-radius:24px;padding:16px 18px">' +
+      '<div style="display:flex;align-items:center;gap:10px"><div style="width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none">' + ic("warn") + '</div><h3 style="margin:0;font-size:19px;font-weight:900;line-height:1.3">成人の日三連休<br>人潮提醒</h3></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><span class="cap" style="background:#FFB27A;color:#4A2308;font-weight:900">1/9（六）</span><span class="cap" style="background:#FFB27A;color:#4A2308;font-weight:900">1/10（日）</span><span class="cap" style="background:#FFB27A;color:#4A2308;font-weight:900">1/11（一）</span></div>' +
+      '<ul style="margin:10px 0 0;padding-left:20px;font-size:14.5px">' + c.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join("") + '</ul></section>';
   }
 
   /* ======================= 行程 ======================= */
-  var PRI = { must: ["🔴", "必去"], want: ["🟡", "想去"], maybe: ["⚪", "有空再去"] };
-  var KIND = { sight: "⛩️", food: "🍴", shop: "🛍️", station: "🚉", hotel: "🏨", fun: "🎢" };
-  var PAY = { cash: ["💴", "c-apricot"], card: ["💳", "c-sky"], res: ["📅", "c-lav"], warn: ["💡", "c-lemon"] };
-  var state = { day: 1, pri: { must: true, want: true, maybe: true } };
-  var today = (function () { var n = new Date(), base = new Date("2027-01-06T00:00:00+09:00"); var i = Math.floor((n - base) / 864e5); return i >= 0 && i < 8 ? i + 1 : 1; })();
-  state.day = today;
-
-  function stopHTML(it) {
-    var p = it.p || "must", pr = PRI[p];
-    var name = it.map === false ? '<span class="nm">' + esc(it.n) + '</span>' : '<span class="nm">' + link(it.n, it.q || it.n) + '<span class="pin">📍</span></span>';
-    var tags = "";
-    if (it.tr) tags += '<span class="chip c-sky">🚃 ' + esc(it.tr) + '</span>';
-    (it.pay || []).forEach(function (x) { var P = PAY[x.k]; tags += '<span class="chip ' + P[1] + '">' + P[0] + ' ' + esc(x.t) + '</span>'; });
-    var spots = it.spots ? '<ul class="spots">' + it.spots.map(function (s) { return '<li>' + link(s.n + " 📍", s.q, "") + '</li>'; }).join("") + '</ul>' : "";
-    return '<li class="stop p-' + p + '"><div class="when">' + esc(it.t || "") + '</div><div class="dot" aria-hidden="true">' + (KIND[it.k] || "📍") + '</div>' +
-      '<div class="stop-card"><div class="stop-title">' + name + '<span class="chip ' + (p === "must" ? "c-pink" : p === "want" ? "c-lemon" : "c-plain") + '">' + pr[0] + ' ' + pr[1] + '</span></div>' +
-      (it.note ? '<p class="stop-note">' + esc(it.note) + '</p>' : "") + spots + (tags ? '<div class="tags">' + tags + '</div>' : "") + '</div></li>';
+  var PRI = { must: ["pm", "必去", "c-pk"], want: ["pw", "想去", "c-lm"], maybe: ["px", "有空再去", "c-wh"] };
+  var PAYC = { cash: "c-ap", card: "c-sk", res: "c-lv", warn: "c-lm" };
+  function routeFor(day, it) {
+    if (it.route) return it.route;
+    var s = (it.n || "") + " " + (it.q || "") + " " + (it.tr || "");
+    if (/N'EX|成田/.test(s)) return "nex";
+    if (/バスタ|御殿場/.test(s)) return "gotemba";
+    if (/迪士尼|舞浜|ディズニー/.test(s)) return "disney";
+    if (/晴空塔|スカイツリー|SKY HOP/.test(s)) return "sky";
+    if (/相鉄|東新宿|飯店/.test(s)) return "hotel";
+    return "day-" + day;
+  }
+  function stopHTML(d, it, idx) {
+    var p = it.p || "must", P = PRI[p], tags = "";
+    if (it.tr) tags += '<span class="cap c-sk" style="font-size:12.5px;padding:0 10px;line-height:1.55">' + esc(it.tr) + '</span>';
+    (it.pay || []).forEach(function (x) { tags += '<span class="cap ' + PAYC[x.k] + '" style="font-size:12.5px;padding:0 10px;line-height:1.55">' + esc(x.t) + '</span>'; });
+    var spots = (it.spots || []).map(function (s) { return '<a class="spot" href="' + mapUrl(s.q) + '" target="_blank" rel="noopener">' + esc(s.n) + '</a>'; }).join("");
+    var name = it.map === false ? '<span style="font-weight:900;font-size:16.5px;line-height:1.45">' + esc(it.n) + '</span>' :
+      '<a class="nm" href="' + mapUrl(it.q || it.n) + '" target="_blank" rel="noopener">' + esc(it.n) + '</a>' + ic("pin", "width:16px;height:16px;stroke:#2D5F8A");
+    return '<li class="stop ' + P[0] + '" id="stop-' + d.id + '-' + idx + '"><div class="when">' + esc(it.t || "") + '</div><div class="kd" aria-hidden="true">' + ic(KIND[it.k] || "torii") + '</div>' +
+      '<div class="sc"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px">' + name + '<span class="cap ' + P[2] + '" style="font-size:12.5px;padding:0 10px">' + P[1] + '</span></div>' +
+      (it.note ? '<p style="margin:2px 0 0;font-size:14px">' + esc(it.note) + '</p>' : "") +
+      (spots ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">' + spots + '</div>' : "") +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center">' + tags +
+      '<a class="how" href="#transit/' + routeFor(d.id, it) + '" data-from="' + d.id + ':' + idx + '">' + ic("train") + '怎麼去</a></div></div></li>';
   }
   function renderPlan() {
-    var days = state.day === "all" ? T.days : T.days.filter(function (d) { return d.id === state.day; });
-    var dayChips = '<button type="button" class="pick day" data-day="all" aria-pressed="' + (state.day === "all") + '">全部</button>' +
-      T.days.map(function (d) { return '<button type="button" class="pick day" data-day="' + d.id + '" aria-pressed="' + (state.day === d.id) + '">Day ' + d.id + '<br><small>' + esc(d.date) + '</small></button>'; }).join("");
-    var cnt = { must: 0, want: 0, maybe: 0 };
-    days.forEach(function (d) { d.items.forEach(function (i) { cnt[i.p || "must"]++; }); });
-    var priChips = Object.keys(PRI).map(function (k) { return '<button type="button" class="pick p-' + k + '" data-pri="' + k + '" aria-pressed="' + state.pri[k] + '">' + PRI[k][0] + ' ' + PRI[k][1] + '（' + cnt[k] + '）</button>'; }).join("");
-    var body = days.map(function (d) {
-      var items = d.items.filter(function (i) { return state.pri[i.p || "must"]; });
-      return '<div class="dayhead"><div class="meta">Day ' + d.id + '　' + esc(d.date) + '（' + esc(d.wk) + '）</div><h3>' + d.icon + ' ' + esc(d.title) + '</h3>' +
-        '<span class="tr">🚃 ' + esc(d.transit) + '</span>' + (d.alert ? '<span class="warn">⚠️ ' + esc(d.alert) + '</span>' : "") + '</div>' +
-        (items.length ? '<ol class="timeline">' + items.map(stopHTML).join("") + '</ol>' : '<div class="empty">這天沒有符合篩選的景點，點上方優先順序可以打開。</div>');
+    var d = T.days[S.day - 1], cnt = { must: 0, want: 0, maybe: 0 };
+    d.items.forEach(function (i) { cnt[i.p || "must"]++; });
+    var chips = T.days.map(function (x, i) {
+      return '<button type="button" class="dc' + (x.id === S.day ? " sel" : "") + '" data-day="' + x.id + '" style="background:' + DAYC[i][0] + ';border-color:' + DAYC[i][1] + ';box-shadow:0 3px 0 ' + DAYC[i][1] + '"><b>Day ' + x.id + '</b>' + esc(x.date) + '</button>';
     }).join("");
-    $("#page-plan").innerHTML = '<div class="bar"><div class="chips" role="group" aria-label="選擇天數">' + dayChips + '</div>' +
-      '<div class="chips" role="group" aria-label="依優先順序篩選">' + priChips + '</div></div>' + body;
+    var filt = Object.keys(PRI).map(function (k) { return '<button type="button" class="pf ' + PRI[k][0] + (S.pri[k] ? " on" : "") + '" data-pri="' + k + '" aria-pressed="' + S.pri[k] + '"><i class="pd ' + PRI[k][0] + '"></i>' + PRI[k][1] + '（' + cnt[k] + '）</button>'; }).join("");
+    var c = DAYC[S.day - 1];
+    var stops = d.items.map(function (it, i) { return S.pri[it.p || "must"] ? stopHTML(d, it, i) : ""; }).join("");
+    $("#page-plan").innerHTML = '<h2 style="margin-top:6px">每日行程</h2><div class="dscroll" id="dscroll">' + chips + '</div>' +
+      '<div class="pfs" role="group" aria-label="依優先順序篩選">' + filt + '</div>' +
+      '<section class="dh" style="background:' + c[0] + ';border-color:' + c[1] + ';box-shadow:0 3px 0 ' + c[1] + '"><span class="cap" style="background:#fff;border-color:rgba(104,82,66,.18)">Day ' + d.id + '　' + esc(d.date) + '（' + esc(d.wk) + '）</span>' +
+      '<h3 style="margin:6px 0 0;font-size:23px;font-weight:900;line-height:1.35">' + esc(d.title) + '</h3>' +
+      '<div style="margin-top:10px;background:#D6E6F2;color:#2D5F8A;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.55;font-weight:500">' + esc(d.transit) + ' <a href="#transit/day-' + d.id + '" data-from="' + d.id + ':" style="font-weight:900;text-decoration:underline">看這天的交通</a></div>' +
+      (d.alert ? '<div style="margin-top:8px;background:#FFE6D4;color:#8F4A1B;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.55;font-weight:700">' + esc(d.alert) + '</div>' : "") + '</section>' +
+      (stops ? '<ol style="margin:16px 0 0;padding:0">' + stops + '</ol>' : '<div style="text-align:center;padding:24px;border:2px dashed #E8DCCF;border-radius:20px;margin-top:16px">這天沒有符合篩選的景點，點上方優先順序可以打開。</div>');
+    var sel = $("#dscroll .sel"); if (sel && sel.scrollIntoView) { var box = $("#dscroll"); box.scrollLeft = sel.offsetLeft - 16; }
   }
   $("#page-plan").addEventListener("click", function (e) {
-    var b = e.target.closest("button.pick"); if (!b) return;
-    if (b.dataset.day) { state.day = b.dataset.day === "all" ? "all" : +b.dataset.day; }
-    if (b.dataset.pri) { state.pri[b.dataset.pri] = !state.pri[b.dataset.pri]; }
-    renderPlan();
+    var b = e.target.closest("button.dc"); if (b) { S.day = +b.dataset.day; location.hash = "#plan/" + S.day; return; }
+    b = e.target.closest("button.pf"); if (b) { S.pri[b.dataset.pri] = !S.pri[b.dataset.pri]; renderPlan(); }
+  });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-from]"); if (!a) return;
+    var p = a.dataset.from.split(":"), d = T.days[+p[0] - 1];
+    S.origin = { day: +p[0], idx: p[1] === "" ? null : +p[1], name: p[1] === "" ? d.title : d.items[+p[1]].n };
+    store.set("origin", S.origin);
   });
 
   /* ======================= 交通 ======================= */
-  function renderTransit() {
-    var cards = T.transit.map(function (t) {
-      return '<article class="card tcard ' + t.color + '"><h3>' + t.icon + ' ' + esc(t.title) + '</h3><ul>' + t.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join("") + '</ul>' +
-        (t.links.length ? '<div class="links">' + t.links.map(function (l) { return '<span class="chip c-sky">📍 ' + link(l.n, l.q) + '</span>'; }).join("") + '</div>' : "") + '</article>';
+  var TCOL = { sky: ["#E3F1FD", "#BCDDF7"], pink: ["#FFF3F6", "#FFCBD9"], lav: ["#EFEAF9", "#D9CBF2"], peach: ["#FFE8DF", "#FFC9B5"] };
+  var TICON = { nex: "train", hotel: "door", gotemba: "bus", disney: "castle", sky: "tower", suica: "card" };
+  function renderTransit(target) {
+    var o = S.origin;
+    var back = o ? '<a class="back" href="#plan/' + o.day + '" data-back="1">' + ic("back") + '<span>返回剛剛看的行程<br><small style="font-weight:700">Day ' + o.day + '　' + esc(o.name) + '</small></span></a>' : "";
+    var cards = T.transit.map(function (t, i) {
+      var c = TCOL[t.color], title = t.title.replace(/^[^\u4e00-\u9fffA-Za-z]+/, "");
+      return '<article class="tcard" id="tr-' + t.id + '" style="background:' + c[0] + ';border-color:' + c[1] + ';box-shadow:0 3px 0 ' + c[1] + '">' +
+        '<div class="tape" style="width:56px;right:' + (20 + (i % 3) * 14) + 'px;top:-11px;background:' + ["#FFCBD9", "#FFE27A", "#D9CBF2"][i % 3] + ';transform:rotate(' + (i % 2 ? 4 : -4) + 'deg)"></div>' +
+        '<div style="display:flex;align-items:center;gap:10px"><div style="width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none">' + ic(TICON[t.id]) + '</div><h3 style="margin:0;font-size:18px;font-weight:900;line-height:1.35">' + esc(title) + '</h3></div>' +
+        '<ul style="margin:10px 0 0;padding-left:20px;font-size:14.5px">' + t.points.map(function (p) { return '<li style="margin:3px 0">' + esc(p) + '</li>'; }).join("") + '</ul>' +
+        (t.links.length ? '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">' + t.links.map(function (l) { return '<a class="cap" href="' + mapUrl(l.q) + '" target="_blank" rel="noopener" style="background:#fff;border-color:' + c[1] + ';min-height:32px">' + ic("pin", "width:15px;height:15px;stroke:#2D5F8A") + esc(l.n) + '</a>'; }).join("") + '</div>' : "") + '</article>';
     }).join("");
-    var daily = T.days.map(function (d) { return '<dt>Day ' + d.id + '　' + esc(d.date) + '</dt><dd>' + esc(d.transit) + '</dd>'; }).join("");
-    $("#page-transit").innerHTML = '<h2 class="sec" style="margin-top:0">🚃 8 天怎麼搭</h2><p class="lead">以大眾交通為主，行前再用 Google Maps 查一次最新時刻。</p>' +
-      '<div class="grid g2">' + cards + '</div><h2 class="sec">📆 每天交通速查</h2><div class="card"><dl class="daytr" style="margin:0">' + daily + '</dl></div>';
+    var daily = T.days.map(function (d, i) {
+      return '<div class="dtr" id="tr-day-' + d.id + '" style="background:' + DAYC[i][0] + ';border-color:' + DAYC[i][1] + '"><span class="cap" style="background:#fff;border-color:' + DAYC[i][1] + ';padding:0 10px">Day ' + d.id + '　' + esc(d.date) + '</span>' +
+        '<div style="font-weight:900;margin-top:2px">' + esc(d.title) + '</div><div style="font-size:14px;line-height:1.55;margin-top:2px">' + esc(d.transit) + '</div>' +
+        '<a class="how" style="margin-top:8px" href="#plan/' + d.id + '">' + ic("plan") + '回 Day ' + d.id + ' 行程</a></div>';
+    }).join("");
+    $("#page-transit").innerHTML = back + '<h2 style="margin-top:6px">交通攻略</h2><p style="margin:0 0 20px;font-size:14.5px;color:#7F6A5A">以大眾交通為主，出發前再用 Google Maps 查一次最新時刻。</p>' +
+      '<section style="display:grid;gap:22px">' + cards + '</section><h2 style="margin-top:40px">每天交通速查</h2><section style="display:grid;gap:10px">' + daily + '</section>';
+    var fab = $("#fab");
+    if (o) { fab.innerHTML = ic("back") + "返回 Day " + o.day + " 行程"; fab.href = "#plan/" + o.day; }
+    return target;
   }
 
-  /* ======================= 購物 & 預約（勾選）======================= */
-  function doneSet(key) { return store.get(key, {}); }
-  function todoItem(key, id, inner) {
-    var on = !!doneSet(key)[id];
-    return '<li><label><input type="checkbox" data-key="' + key + '" data-id="' + id + '"' + (on ? " checked" : "") + '><span class="box" aria-hidden="true">✓</span><span class="txt">' + inner + '</span></label></li>';
-  }
-  function renderShop() {
-    var groups = T.shopping.map(function (g) {
-      var set = doneSet("shop"), got = g.items.filter(function (i) { return set[i.id]; }).length;
-      return '<section class="card group ' + g.color + '"><h3>' + g.icon + ' ' + esc(g.title) + '<span class="chip c-plain cnt" data-cnt="' + g.id + '">' + got + '/' + g.items.length + '</span></h3><ul class="todo">' +
-        g.items.map(function (i) {
-          return todoItem("shop", i.id, '<span class="tt">' + esc(i.n) + (i.code ? '<span class="code">' + esc(i.code) + '</span>' : "") + '</span>' + (i.note ? '<span class="sub">' + esc(i.note) + '</span>' : ""));
-        }).join("") + '</ul></section>';
+  /* ======================= 購物／預約 ======================= */
+  function renderChecklist(kind) {
+    var set = store.get(kind, {}), isShop = kind === "shop", total = 0, got = 0;
+    var groupsData = isShop ? T.shopping.map(function (g) { return { title: g.title, items: g.items }; }) : T.bookings.map(function (g) { return { title: g.group, items: g.items }; });
+    var gcs = isShop ? [1, 2, 3, 4, 0] : [1, 2, 3, 4];
+    var groups = groupsData.map(function (g, gi) {
+      var n = 0;
+      var rows = g.items.map(function (i) {
+        var on = !!set[i.id]; if (on) n++;
+        if (!i.extra) { total++; if (on) got++; }
+        var text = isShop ?
+          '<span class="tt">' + esc(i.n) + '</span>' + (i.code ? '<span class="code">' + esc(i.code) + '</span>' : "") + (i.note ? '<span class="sub">' + esc(i.note) + '</span>' : "") :
+          '<div class="tt" style="display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px"><a class="ml" href="' + mapUrl(i.q) + '" target="_blank" rel="noopener">' + esc(i.n) + '</a><span class="cap c-lv" style="padding:0 10px;font-size:12.5px">' + esc(i.date) + '</span>' + (i.extra ? '<span class="cap c-lm" style="padding:0 10px;font-size:12.5px">建議加訂</span>' : "") + '</div><span class="sub">' + esc(i.note) + '</span>';
+        return '<div class="row' + (on ? " on" : "") + '"><button class="hit" type="button" data-key="' + kind + '" data-id="' + i.id + '" aria-pressed="' + on + '" aria-label="' + (isShop ? "標記已買：" : "標記已訂：") + esc(i.n) + '"><span class="ck' + (on ? " on" : "") + '"></span></button><div class="tx">' + text + '</div></div>';
+      }).join("");
+      return '<div class="grp g' + gcs[gi % gcs.length] + '"><div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px"><h3 style="margin:0;font-size:19px;font-weight:900">' + esc(g.title) + '</h3><span class="cap c-wh">' + n + '/' + g.items.length + '</span></div>' + rows + '</div>';
     }).join("");
-    $("#page-shop").innerHTML = '<h2 class="sec" style="margin-top:0">🛍️ 購物清單</h2><p class="lead">買到就打勾，記錄會留在這台裝置的瀏覽器。</p><div class="progwrap card"><b id="pgShop2"></b><div class="prog"><i id="pgShop2Bar"></i></div></div><br>' +
-      '<div class="grid g2">' + groups + '</div><div class="vs"><b>🚫 ' + esc(T.shoppingNote.title) + '</b><br>' + esc(T.shoppingNote.text) + '</div>' +
-      '<button class="resetbtn" type="button" data-reset="shop">清除購物打勾</button>';
+    var pct = total ? Math.round(got / total * 100) : 0;
+    var head = isShop ?
+      '<h2 style="margin-top:6px">購物清單</h2><section style="background:#FFF3F6;border:2px solid #FFCBD9;border-radius:24px;box-shadow:0 3px 0 #FFCBD9;padding:14px 18px"><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:15px;font-weight:700">已買</span><span style="font-size:34px;font-weight:900;line-height:1.2">' + got + '</span><span style="font-weight:700">/ ' + total + '</span><span class="cap c-wh" style="margin-left:auto;font-size:12.5px">打勾就會記住</span></div><div class="pbar" style="margin-top:6px"><i style="width:' + pct + '%;background-color:#FF9DB8"></i></div></section>' :
+      '<h2 style="margin-top:6px">預約追蹤</h2><section style="background:#EFEAF9;border:2px solid #D9CBF2;border-radius:24px;box-shadow:0 3px 0 #D9CBF2;padding:14px 18px"><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:15px;font-weight:700">已訂</span><span style="font-size:34px;font-weight:900;line-height:1.2">' + got + '</span><span style="font-weight:700">/ ' + total + '</span><span class="cap c-wh" style="margin-left:auto;font-size:12.5px">訂好就打勾</span></div><div class="pbar" style="margin-top:6px"><i style="width:' + pct + '%;background-color:#B9A3E3"></i></div></section>';
+    var vs = isShop ? '<section style="margin-top:20px;background:#FFE6D4;border:2.5px dashed #FFB27A;border-radius:22px;padding:14px 18px"><div style="font-weight:900;font-size:17px">' + esc(T.shoppingNote.title) + '</div><p style="margin:2px 0 0;font-size:14.5px">' + esc(T.shoppingNote.text) + '</p></section>' : "";
+    $("#page-" + kind).innerHTML = head + '<section style="display:grid;gap:18px;margin-top:20px">' + groups + '</section>' + vs + '<button class="resetbtn" type="button" data-reset="' + kind + '">清除全部打勾</button>';
   }
-  function renderBook() {
-    var out = T.bookings.map(function (g) {
-      return '<section class="card group lav"><h3>' + g.icon + ' ' + esc(g.group) + '</h3><ul class="todo">' + g.items.map(function (i) {
-        return todoItem("book", i.id, '<span class="tt">' + link(i.n, i.q) + ' <span class="chip c-lav">' + esc(i.date) + '</span>' + (i.extra ? ' <span class="chip c-lemon">建議加訂</span>' : "") + '</span><span class="sub">' + esc(i.note) + '</span>');
-      }).join("") + '</ul></section>';
-    }).join("");
-    $("#page-book").innerHTML = '<h2 class="sec" style="margin-top:0">📌 預約追蹤</h2><p class="lead">訂好就打勾。打勾資料只存在這台裝置。</p><div class="progwrap card"><b id="pgBook2"></b><div class="prog"><i id="pgBook2Bar"></i></div></div><br>' +
-      '<div class="grid g2">' + out + '</div><button class="resetbtn" type="button" data-reset="book">清除預約打勾</button>';
-  }
-  function allIds(kind) { var a = []; if (kind === "shop") T.shopping.forEach(function (g) { g.items.forEach(function (i) { a.push(i.id); }); }); else T.bookings.forEach(function (g) { g.items.forEach(function (i) { if (!i.extra) a.push(i.id); }); }); return a; }
-  function updateProgress() {
-    [["shop", "pgShop", "已買"], ["book", "pgBook", "已訂"]].forEach(function (x) {
-      var ids = allIds(x[0]), set = doneSet(x[0]), n = ids.filter(function (i) { return set[i]; }).length, pct = ids.length ? Math.round(n / ids.length * 100) : 0;
-      [x[1], x[1] + "2"].forEach(function (id) {
-        var t = document.getElementById(id), b = document.getElementById(id + "Bar");
-        if (t) t.textContent = x[2] + " " + n + " / " + ids.length; if (b) b.style.width = pct + "%";
-      });
-    });
-    T.shopping.forEach(function (g) { var el = $('[data-cnt="' + g.id + '"]'); if (el) { var s = doneSet("shop"); el.textContent = g.items.filter(function (i) { return s[i.id]; }).length + "/" + g.items.length; } });
-  }
-  document.addEventListener("change", function (e) {
-    var c = e.target; if (!c.matches || !c.matches('input[type="checkbox"][data-key]')) return;
-    var set = doneSet(c.dataset.key); if (c.checked) set[c.dataset.id] = 1; else delete set[c.dataset.id];
-    store.set(c.dataset.key, set); updateProgress();
-  });
   document.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-reset]"); if (!b) return;
-    store.set(b.dataset.reset, {}); if (b.dataset.reset === "shop") renderShop(); else renderBook(); updateProgress();
+    var b = e.target.closest("button.hit[data-key]");
+    if (b) { var set = store.get(b.dataset.key, {}); if (set[b.dataset.id]) delete set[b.dataset.id]; else set[b.dataset.id] = 1; store.set(b.dataset.key, set); var y = window.scrollY; renderChecklist(b.dataset.key); window.scrollTo(0, y); return; }
+    b = e.target.closest("[data-reset]"); if (b) { store.set(b.dataset.reset, {}); renderChecklist(b.dataset.reset); }
   });
 
   /* ======================= 匯率 ======================= */
   function renderFx() {
-    $("#page-fx").innerHTML = '<h2 class="sec" style="margin-top:0">💴 匯率計算機</h2><p class="lead">日圓和台幣互相換算。匯率請依出發前的實際牌價手動調整。</p>' +
-      '<div class="grid g2"><div class="card fx"><div><label for="jpy">日圓 JPY ¥</label><input id="jpy" type="number" inputmode="decimal" min="0" placeholder="0"></div>' +
-      '<div class="swap" aria-hidden="true">⇅</div><div><label for="twd">台幣 TWD NT$</label><input id="twd" type="number" inputmode="decimal" min="0" placeholder="0"></div>' +
-      '<div class="rate"><label for="rate">匯率（1 日圓 = ? 台幣）</label><input id="rate" type="number" step="0.001" min="0" inputmode="decimal"></div>' +
-      '<div class="quick"><button class="pick" type="button" data-rate="' + T.defaultRate + '">重設為 ' + T.defaultRate + '</button></div></div>' +
-      '<div class="card"><h3 style="margin:0 0 6px">常用金額對照</h3><table class="ref" id="ref"></table></div></div>';
+    $("#page-fx").innerHTML = '<h2 style="margin-top:6px">匯率計算機</h2>' +
+      '<section style="position:relative;background:#FFF0B3;border:2px solid #EFD27A;border-radius:26px;box-shadow:0 4px 0 #EFD27A;padding:20px 18px 18px"><div class="tape" style="width:70px;left:24px;top:-11px;background:#FFCBD9;transform:rotate(-3deg)"></div>' +
+      '<label for="jpy" style="font-weight:900;font-size:15px">日圓</label><div class="fxin" style="margin-top:2px"><span class="cap" style="background:#FFE27A;border-color:#EFC94F;color:#5E4800;font-weight:900">JPY ¥</span><input id="jpy" type="number" inputmode="decimal" min="0" value="10000"></div>' +
+      '<div style="display:flex;justify-content:center;margin:6px 0">' + ic("swap", "width:26px;height:26px") + '</div>' +
+      '<label for="twd" style="font-weight:900;font-size:15px">台幣</label><div class="fxin" style="margin-top:2px"><span class="cap" style="background:#D6E6F2;border-color:#5E9FD4;color:#2D5F8A;font-weight:900">TWD NT$</span><input id="twd" type="number" inputmode="decimal" min="0"></div>' +
+      '<div id="quick" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">' + [1000, 3000, 5000, 10000, 30000, 50000].map(function (y) { return '<button class="q" type="button" data-y="' + y + '">¥' + y.toLocaleString() + '</button>'; }).join("") + '</div></section>' +
+      '<section style="margin-top:20px;background:#E6F7EE;border:2px solid #BFE6D1;border-radius:24px;box-shadow:0 3px 0 #BFE6D1;padding:14px 18px"><label for="rate" style="font-weight:900">匯率（1 日圓 = ? 台幣）</label>' +
+      '<div style="display:flex;align-items:center;gap:10px;margin-top:4px"><input id="rate" type="number" step="0.001" min="0" inputmode="decimal" style="width:130px;font:inherit;font-size:22px;font-weight:900;color:#685242;background:#fff;border:2.5px solid #BFE6D1;border-radius:16px;padding:4px 12px"><button class="q" id="rateReset" type="button" style="border-color:#BFE6D1">重設為 ' + T.defaultRate + '</button></div>' +
+      '<p style="margin:8px 0 0;font-size:13.5px;color:#4D6B5C">預設 ' + T.defaultRate + '，出發前依實際牌價手動調整。</p></section>' +
+      '<h2 style="margin:32px 0 12px">常用金額對照</h2><section style="display:grid;gap:8px" id="ref"></section>' +
+      '<section style="margin-top:22px;background:#EFEAF9;border:2px solid #D9CBF2;border-radius:24px;box-shadow:0 3px 0 #D9CBF2;padding:14px 18px"><div style="font-weight:900">行程裡已知的花費</div><div style="display:flex;justify-content:space-between;margin-top:6px;font-weight:700"><span>御殿場 JR 巴士（單程）</span><span id="bus"></span></div></section>';
     var rate = $("#rate"), jpy = $("#jpy"), twd = $("#twd");
     rate.value = store.get("rate", T.defaultRate);
     var R = function () { var r = parseFloat(rate.value); return r > 0 ? r : T.defaultRate; };
     var fmt = function (n) { return (Math.round(n * 100) / 100).toLocaleString("zh-TW"); };
+    var round2 = function (n) { return Math.round(n * 100) / 100; };
     function table() {
-      $("#ref").innerHTML = [500, 1000, 3000, 5000, 10000, 30000, 50000, 100000].map(function (y) { return '<tr><td>¥' + y.toLocaleString() + '</td><td>NT$ ' + fmt(y * R()) + '</td></tr>'; }).join("");
+      $("#ref").innerHTML = [500, 1000, 3000, 5000, 10000, 30000, 50000, 100000].map(function (y, i) { return '<div class="r' + (i % 4) + '" style="display:flex;justify-content:space-between;align-items:center;border-radius:16px;padding:8px 16px;font-weight:900"><span>¥' + y.toLocaleString() + '</span><span style="color:#2D5F8A">NT$ ' + fmt(y * R()) + '</span></div>'; }).join("");
+      $("#bus").textContent = "¥2,500 約 NT$ " + fmt(2500 * R());
     }
-    jpy.addEventListener("input", function () { twd.value = jpy.value === "" ? "" : Math.round(jpy.value * R() * 100) / 100; });
+    function fromJ() { twd.value = jpy.value === "" ? "" : round2(jpy.value * R()); }
+    jpy.addEventListener("input", fromJ);
     twd.addEventListener("input", function () { jpy.value = twd.value === "" ? "" : Math.round(twd.value / R()); });
-    rate.addEventListener("input", function () { store.set("rate", R()); if (jpy.value !== "") jpy.dispatchEvent(new Event("input")); table(); });
-    $("[data-rate]").addEventListener("click", function () { rate.value = T.defaultRate; rate.dispatchEvent(new Event("input")); });
-    table();
+    rate.addEventListener("input", function () { store.set("rate", R()); fromJ(); table(); });
+    $("#rateReset").addEventListener("click", function () { rate.value = T.defaultRate; store.set("rate", T.defaultRate); fromJ(); table(); });
+    $("#quick").addEventListener("click", function (e) { var b = e.target.closest("button[data-y]"); if (b) { jpy.value = b.dataset.y; fromJ(); } });
+    fromJ(); table();
   }
 
-  renderHome(); renderPlan(); renderTransit(); renderShop(); renderBook(); renderFx(); updateProgress();
+  /* ======================= 路由 ======================= */
+  var RENDER = { home: renderHome, plan: renderPlan, transit: renderTransit, shop: function () { renderChecklist("shop"); }, book: function () { renderChecklist("book"); }, fx: renderFx };
+  var fxDone = false;
+  function route() {
+    var parts = (location.hash || "#home").slice(1).split("/"), h = parts[0], arg = parts[1];
+    if (!RENDER[h]) { h = "home"; arg = null; }
+    if (h === "plan" && arg && +arg >= 1 && +arg <= T.days.length) S.day = +arg;
+    $$(".page").forEach(function (p) { p.classList.toggle("on", p.id === "page-" + h); });
+    $$("#nav a").forEach(function (a) {
+      var on = a.dataset.tab === h; a.classList.toggle("on", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      a.firstChild.style.background = on ? a.dataset.bg : "";
+    });
+    if (h !== "fx" || !fxDone) { RENDER[h](); if (h === "fx") fxDone = true; }
+    $("#fab").classList.toggle("on", h === "transit" && !!S.origin);
+    var target = null;
+    if (h === "transit" && arg) target = $("#tr-" + arg);
+    else if (h === "plan" && S.origin && S.origin.day === S.day && S.origin.idx != null && S.backFlag) target = $("#stop-" + S.origin.day + "-" + S.origin.idx);
+    S.backFlag = false;
+    if (target) { target.classList.add("hl"); if (target.classList.contains("stop")) target.classList.add("flash"); target.scrollIntoView({ block: "start" }); }
+    else window.scrollTo(0, 0);
+  }
+  document.addEventListener("click", function (e) { if (e.target.closest("[data-back], #fab")) S.backFlag = true; });
+  window.addEventListener("hashchange", route);
   route();
 })();
 </script>
