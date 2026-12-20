@@ -33,11 +33,6 @@ h2::before{content:"";width:12px;height:12px;border-radius:50%;background:#FFBBC
 .nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;min-height:52px}
 .nav a b{width:48px;height:30px;border-radius:999px;display:grid;place-items:center;transition:background .2s}
 .nav a.on{font-weight:900}
-.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:29;display:none;align-items:center;gap:6px;background:#FFF0B3;border:2px solid #EFC94F;border-radius:999px;padding:8px 18px;font-weight:900;box-shadow:0 3px 0 #EFC94F,0 8px 18px rgba(104,82,66,.18);min-height:44px;white-space:nowrap}
-.fab.on{display:inline-flex}
-.fab{transition:bottom .3s ease}
-body.nav-hide .fab{bottom:calc(16px + env(safe-area-inset-bottom))}
-
 /* 首頁 */
 .hero h1{margin:2px 0 0;font-size:clamp(40px,12.5vw,56px);line-height:1.3;font-weight:900;color:#685242;letter-spacing:.02em}
 .hl{padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -80,7 +75,6 @@ body.nav-hide .fab{bottom:calc(16px + env(safe-area-inset-bottom))}
 .how:active{transform:translateY(2px);box-shadow:none}
 
 /* 交通 */
-.back{display:flex;align-items:center;gap:8px;background:#FFF0B3;border:2px solid #EFC94F;border-radius:20px;padding:10px 16px;font-weight:900;box-shadow:0 3px 0 #EFC94F;margin-bottom:16px;min-height:48px}
 .tcard{position:relative;border:2px solid;border-radius:24px;padding:16px 18px;scroll-margin-top:12px}
 .tcard.hl,.dtr.hl{animation:hl 1.4s ease 2}
 @keyframes hl{50%{box-shadow:0 0 0 6px #FFE27A}}
@@ -121,13 +115,10 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     <section class="page" id="page-home" aria-label="總覽"></section>
     <section class="page" id="page-plan" aria-label="每日行程"></section>
     <section class="page" id="page-transit" aria-label="交通攻略"></section>
-    <section class="page" id="page-shop" aria-label="購物清單"></section>
-    <section class="page" id="page-book" aria-label="預約追蹤"></section>
-    <section class="page" id="page-fx" aria-label="匯率計算機"></section>
+    <section class="page" id="page-tools" aria-label="清單與工具"></section>
   </main>
   <footer>行程資料在 data.js。付款方式與營業時間請以現場為準。</footer>
 </div>
-<a class="fab" id="fab" href="#plan">返回行程</a>
 <nav class="nav" id="nav" aria-label="分頁"></nav>
 
 <script src="data.js"></script>
@@ -139,6 +130,7 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var mapUrl = function (q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); };
+  var searchUrl = function (q) { return "https://www.google.com/search?q=" + encodeURIComponent(q); };
   var mem = {};
   var store = {
     get: function (k, d) { try { var v = localStorage.getItem("tokyo27." + k); return v == null ? d : JSON.parse(v); } catch (e) { return k in mem ? mem[k] : d; } },
@@ -165,20 +157,23 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     swap: '<path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/>',
     pin: '<path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
     back: '<path d="M10 6l-6 6 6 6M4 12h16"/>',
-    plane: '<path d="M21 3L3 10l7 3 3 7z"/>'
+    plane: '<path d="M21 3L3 10l7 3 3 7z"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    tools: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+    atm: '<path d="M3 6h18v12H3zM3 10h18M12 13v3M10.5 14.5h3"/>',
+    wc: '<circle cx="7" cy="5" r="2"/><circle cx="17" cy="5" r="2"/><path d="M4.5 21v-7L3 14l1.5-4.5h5L11 14l-1.5 0v7M14.5 21v-5h-2L14.5 9.5h5L21.5 16h-2v5"/>'
   };
   var ic = function (n, style) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"' + (style ? ' style="' + style + '"' : "") + '>' + IC[n] + '</svg>'; };
   var KIND = { sight: "torii", food: "bowl", shop: "bag", station: "train", hotel: "home", fun: "castle" };
   var DAYC = [["#FFF3F6", "#FFCBD9"], ["#FFE6D4", "#FFD0AE"], ["#FFF0B3", "#EFD27A"], ["#E6F7EE", "#BFE6D1"], ["#D6E6F2", "#A9CBE4"], ["#EFEAF9", "#D9CBF2"], ["#FFE8DF", "#FFC9B5"], ["#E3F1FD", "#BCDDF7"]];
 
   /* ---------- 頂部與底部導覽 ---------- */
-  var TABS = [["home", "總覽", "home", "#FFBBCE"], ["plan", "行程", "plan", "#CDEFDD"], ["transit", "交通", "train", "#FFE27A"], ["shop", "購物", "bag", "#BCDDF7"], ["book", "預約", "list", "#D9CBF2"], ["fx", "匯率", "yen", "#FFD0AE"]];
+  var TABS = [["home", "總覽", "home", "#FFBBCE"], ["plan", "行程", "plan", "#CDEFDD"], ["transit", "交通", "train", "#FFE27A"], ["tools", "工具", "tools", "#D9CBF2"]];
   $("#brand").innerHTML = ic("sakura", "fill:#FFBBCE") + "東京自由行手冊";
   $("#nav").innerHTML = TABS.map(function (t) { return '<a href="#' + t[0] + '" data-tab="' + t[0] + '" data-bg="' + t[3] + '"><b>' + ic(t[2]) + '</b>' + t[1] + '</a>'; }).join("");
 
   /* ---------- 狀態 ---------- */
-  var S = { day: 1, tday: 1, pri: { must: true, want: true, maybe: true }, origin: null, pendingStop: null };
-  S.origin = store.get("origin", null);
+  var S = { day: 1, tgen: false, tool: "shop", pri: { must: true, want: true, maybe: true } };
 
   /* ======================= 總覽 ======================= */
   function ticket(f, bg, bd) {
@@ -190,6 +185,15 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
       '<div style="padding:8px 12px 12px"><span class="cap" style="background:#fff;border-color:' + bd + ';font-size:12.5px">' + (back ? "14:30 搭 N'EX" : "N'EX 約 80 分") + '</span></div></article>';
   }
   function countDone(kind, ids) { var s = store.get(kind, {}); return ids.filter(function (i) { return s[i]; }).length; }
+  function utilHTML() {
+    var atm = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Seven Bank ATM 7-Eleven ATM");
+    var post = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("ゆうちょ銀行 ATM");
+    var wc = "https://www.google.com/maps/search/toilet+near+me";
+    var btn = function (href, icon, bg, bd, title, sub) { return '<a href="' + href + '" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;background:' + bg + ';border:2px solid ' + bd + ';border-radius:22px;box-shadow:0 3px 0 ' + bd + ';padding:12px 14px;min-height:64px"><span style="width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none">' + ic(icon) + '</span><span style="line-height:1.4"><b style="font-size:16px">' + title + '</b><span style="display:block;font-size:13px;font-weight:500">' + sub + '</span></span></a>'; };
+    return '<section style="display:grid;gap:12px">' + btn(atm, "atm", "#E6F7EE", "#BFE6D1", "附近可領日幣 ATM（台灣提款卡）", "搜尋附近的 Seven Bank（7-Eleven）ATM") +
+      '<div style="margin:-4px 4px 0;font-size:13px;line-height:1.55;color:#7F6A5A">出發前記得先在台灣的銀行開通「海外提款」（國外提款功能和磁條密碼）。也可以改找 <a href="' + post + '" target="_blank" rel="noopener" style="font-weight:900;border-bottom:2px dotted #5E9FD4">日本郵局 ATM</a>。</div>' +
+      btn(wc, "wc", "#E3F1FD", "#BCDDF7", "附近廁所", "搜尋附近的公廁、車站、百貨公司廁所") + '</section>';
+  }
   function renderHome() {
     var h = T.hotel, c = T.crowd;
     var bookIds = [], bookFirst = null, bset = store.get("book", {});
@@ -211,14 +215,15 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
       '<a href="' + mapUrl(h.q) + '" target="_blank" rel="noopener" aria-label="在 Google Maps 開啟相鉄フレッサイン 東新宿駅前" style="margin-left:auto;width:44px;height:44px;display:grid;place-items:center;background:#fff;border:2px solid #A9CBE4;border-radius:50%;box-shadow:0 2px 0 #A9CBE4">' + ic("pin", "stroke:#2D5F8A") + '</a></div>' +
       '</article>' +
       '<h2 style="margin-top:40px">準備進度</h2><section style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">' +
-      '<a href="#book" style="display:block;background:#EFEAF9;border:2px solid #D9CBF2;border-radius:22px;box-shadow:0 3px 0 #D9CBF2;padding:12px 14px"><span class="cap" style="background:#fff;border-color:#D9CBF2;font-weight:900">預約</span>' +
+      '<a href="#tools/book" style="display:block;background:#EFEAF9;border:2px solid #D9CBF2;border-radius:22px;box-shadow:0 3px 0 #D9CBF2;padding:12px 14px"><span class="cap" style="background:#fff;border-color:#D9CBF2;font-weight:900">預約</span>' +
       '<div style="font-weight:900;font-size:26px;line-height:1.3;margin-top:4px">' + bd + ' <span style="font-size:14px;font-weight:700">/ ' + bookIds.length + ' 已訂</span></div>' +
       '<div class="pbar"><i style="width:' + pct(bd, bookIds.length) + '%;background-color:#B9A3E3"></i></div>' +
       '<div style="font-size:13px;margin-top:8px;line-height:1.45">' + (bookFirst ? "下一個：" + esc(bookFirst.n.replace(/（.*$/, "")) + "（" + esc(bookFirst.date) + "）" : "全部訂好了") + '</div></a>' +
-      '<a href="#shop" style="display:block;background:#FFF3F6;border:2px solid #FFCBD9;border-radius:22px;box-shadow:0 3px 0 #FFCBD9;padding:12px 14px"><span class="cap" style="background:#fff;border-color:#FFCBD9;font-weight:900">購物</span>' +
+      '<a href="#tools/shop" style="display:block;background:#FFF3F6;border:2px solid #FFCBD9;border-radius:22px;box-shadow:0 3px 0 #FFCBD9;padding:12px 14px"><span class="cap" style="background:#fff;border-color:#FFCBD9;font-weight:900">購物</span>' +
       '<div style="font-weight:900;font-size:26px;line-height:1.3;margin-top:4px">' + sd + ' <span style="font-size:14px;font-weight:700">/ ' + shopIds.length + ' 已買</span></div>' +
       '<div class="pbar"><i style="width:' + pct(sd, shopIds.length) + '%;background-color:#FF9DB8"></i></div>' +
       '<div style="font-size:13px;margin-top:8px;line-height:1.45">口紅 ' + countDone("shop", grp.lipstick) + '/' + grp.lipstick.length + '　精品 ' + countDone("shop", grp.luxury) + '/' + grp.luxury.length + '</div></a></section>' +
+      '<h2 style="margin-top:40px">出門實用搜尋</h2>' + utilHTML() +
       '<section style="margin-top:40px;background:#FFE6D4;border:2.5px dashed #FFB27A;border-radius:24px;padding:16px 18px">' +
       '<div style="display:flex;align-items:center;gap:10px"><div style="width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none">' + ic("warn") + '</div><h3 style="margin:0;font-size:19px;font-weight:900;line-height:1.3">成人の日三連休<br>人潮提醒</h3></div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><span class="cap" style="background:#FFB27A;color:#4A2308;font-weight:900">1/9（六）</span><span class="cap" style="background:#FFB27A;color:#4A2308;font-weight:900">1/10（日）</span><span class="cap" style="background:#FFB27A;color:#4A2308;font-weight:900">1/11（一）</span></div>' +
@@ -248,9 +253,9 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     var p = it.p || "must", P = PRI[p], tags = "";
     if (it.tr) tags += '<span class="cap c-sk" style="font-size:12.5px;padding:0 10px;line-height:1.55">' + esc(it.tr) + '</span>';
     (it.pay || []).forEach(function (x) { tags += '<span class="cap ' + PAYC[x.k] + '" style="font-size:12.5px;padding:0 10px;line-height:1.55">' + esc(x.t) + '</span>'; });
-    var spots = (it.spots || []).map(function (s) { return '<a class="spot" href="' + mapUrl(s.q) + '" target="_blank" rel="noopener">' + esc(s.n) + '</a>'; }).join("");
+    var spots = (it.spots || []).map(function (s) { return '<a class="spot" href="' + searchUrl(s.q) + '" target="_blank" rel="noopener">' + esc(s.n) + '</a>'; }).join("");
     var name = it.map === false ? '<span style="font-weight:900;font-size:16.5px;line-height:1.45">' + esc(it.n) + '</span>' :
-      '<a class="nm" href="' + mapUrl(it.q || it.n) + '" target="_blank" rel="noopener">' + esc(it.n) + '</a>' + ic("pin", "width:16px;height:16px;stroke:#2D5F8A");
+      '<a class="nm" href="' + searchUrl(it.q || it.n) + '" target="_blank" rel="noopener">' + esc(it.n) + '</a>' + ic("search", "width:16px;height:16px;stroke:#2D5F8A");
     return '<li class="stop ' + P[0] + '" id="stop-' + d.id + '-' + idx + '"><div class="when">' + esc(it.t || "") + '</div><div class="kd" aria-hidden="true">' + ic(KIND[it.k] || "torii") + '</div>' +
       '<div class="sc"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px">' + name + '<span class="cap ' + P[2] + '" style="font-size:12.5px;padding:0 10px">' + P[1] + '</span></div>' +
       (it.note ? '<p style="margin:2px 0 0;font-size:14px">' + esc(it.note) + '</p>' : "") +
@@ -271,22 +276,15 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
       '<div class="pfs" role="group" aria-label="依優先順序篩選">' + filt + '</div>' +
       '<section class="dh" style="background:' + c[0] + ';border-color:' + c[1] + ';box-shadow:0 3px 0 ' + c[1] + '"><span class="cap" style="background:#fff;border-color:rgba(104,82,66,.18)">Day ' + d.id + '　' + esc(d.date) + '（' + esc(d.wk) + '）</span>' +
       '<h3 style="margin:6px 0 0;font-size:23px;font-weight:900;line-height:1.35">' + esc(d.title) + '</h3>' +
-      '<div style="margin-top:10px;background:#D6E6F2;color:#2D5F8A;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.55;font-weight:500">' + esc(d.transit) + ' <a href="#transit/day-' + d.id + '" data-from="' + d.id + ':" style="font-weight:900;text-decoration:underline">看這天的交通</a></div>' +
+      '<div style="margin-top:10px;background:#D6E6F2;color:#2D5F8A;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.55;font-weight:500">' + esc(d.transit) + ' <a href="#transit/day-' + d.id + '" style="font-weight:900;text-decoration:underline">看這天的交通</a></div>' +
       (d.alert ? '<div style="margin-top:8px;background:#FFE6D4;color:#8F4A1B;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.55;font-weight:700">' + esc(d.alert) + '</div>' : "") + '</section>' +
       (stops ? '<ol style="margin:16px 0 0;padding:0">' + stops + '</ol>' : '<div style="text-align:center;padding:24px;border:2px dashed #E8DCCF;border-radius:20px;margin-top:16px">這天沒有符合篩選的景點，點上方優先順序可以打開。</div>');
     var sel = $("#dscroll .sel"); if (sel && sel.scrollIntoView) { var box = $("#dscroll"); box.scrollLeft = sel.offsetLeft - 16; }
   }
   $("#page-plan").addEventListener("click", function (e) {
-    var b = e.target.closest("button.dc"); if (b) { S.day = +b.dataset.day; location.hash = "#plan/" + S.day; return; }
+    var b = e.target.closest("button.dc"); if (b) { S.day = +b.dataset.day; S.tgen = false; location.hash = "#plan/" + S.day; return; }
     b = e.target.closest("button.pf"); if (b) { S.pri[b.dataset.pri] = !S.pri[b.dataset.pri]; renderPlan(); }
   });
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest("a[data-from]"); if (!a) return;
-    var p = a.dataset.from.split(":"), d = T.days[+p[0] - 1];
-    S.origin = { day: +p[0], idx: p[1] === "" ? null : +p[1], name: p[1] === "" ? d.title : d.items[+p[1]].n };
-    store.set("origin", S.origin);
-  });
-
   /* ======================= 交通 ======================= */
   var TCOL = { sky: ["#E3F1FD", "#BCDDF7"], pink: ["#FFF3F6", "#FFCBD9"], lav: ["#EFEAF9", "#D9CBF2"], peach: ["#FFE8DF", "#FFC9B5"] };
   var TICON = { nex: "train", hotel: "door", gotemba: "bus", disney: "castle", sky: "tower", suica: "card" };
@@ -314,14 +312,26 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     }
     return pts;
   }
+  function liveHTML() {
+    var yahoo = "https://transit.yahoo.co.jp/", gm = "https://www.google.com/maps/dir/?api=1&travelmode=transit";
+    var b = function (href, t, sub, bg, bd) { return '<a href="' + href + '" target="_blank" rel="noopener" style="flex:1 1 150px;display:flex;align-items:center;gap:10px;background:' + bg + ';border:2px solid ' + bd + ';border-radius:20px;box-shadow:0 3px 0 ' + bd + ';padding:8px 12px;min-height:58px">' + ic("train") + '<span style="line-height:1.35"><b style="font-size:15px">' + t + '</b><span style="display:block;font-size:12.5px;font-weight:500">' + sub + '</span></span></a>'; };
+    return '<section style="margin:6px 0 4px"><div style="font-weight:900;margin-bottom:8px">查即時班次／轉乘</div><div style="display:flex;flex-wrap:wrap;gap:10px">' +
+      b(gm, "Google Maps 大眾運輸", "輸入起點和終點，看現在的班次", "#FFF0B3", "#EFC94F") + b(yahoo, "Yahoo!乗換案内", "日本人常用，轉乘最準", "#E3F1FD", "#BCDDF7") + '</div>' +
+      '<details style="margin-top:10px;background:#fff;border:2px solid #E8DCCF;border-radius:18px;padding:8px 14px"><summary style="font-weight:900;cursor:pointer;min-height:36px;display:flex;align-items:center">怎麼看月台與轉乘</summary>' +
+      '<ul style="margin:6px 0 4px;padding-left:20px;font-size:14px"><li>搜尋結果裡的「○番線」就是月台號碼，到站後跟著牌子上同樣的號碼走。</li>' +
+      '<li>先看「○○方面」，也就是列車往哪個終點，搭反方向會越搭越遠。</li>' +
+      '<li>轉乘的地方會寫要換哪一條線、走幾分鐘。時間少於 5 分鐘就要走快一點。</li>' +
+      '<li>電車有「各停」「快速」「特急」。特急（例如 N\'EX）要另外買票，搜尋結果會標出來。</li>' +
+      '<li>每個站都有「字母＋數字」的代號，例如 F12 是副都心線第 12 站，跟著字母找路不容易迷路。</li>' +
+      '<li>怕忘記就先截圖，站內常常收不到訊號。</li></ul></details></section>';
+  }
   function renderTransit() {
-    var o = S.origin, td = S.tday;
-    var back = o ? '<a class="back" href="#plan/' + o.day + '" data-back="1">' + ic("back") + '<span>返回剛剛看的行程<br><small style="font-weight:700">Day ' + o.day + '　' + esc(o.name) + '</small></span></a>' : "";
-    var chips = '<button type="button" class="dc' + (td === 0 ? " sel" : "") + '" data-tday="0" style="background:#FFE8DF;border-color:#FFC9B5;box-shadow:0 3px 0 #FFC9B5"><b>通用</b>必看</button>' +
-      T.days.map(function (x, i) { return '<button type="button" class="dc' + (x.id === td ? " sel" : "") + '" data-tday="' + x.id + '" style="background:' + DAYC[i][0] + ';border-color:' + DAYC[i][1] + ';box-shadow:0 3px 0 ' + DAYC[i][1] + '"><b>Day ' + x.id + '</b>' + esc(x.date) + '</button>'; }).join("");
+    var td = S.tgen ? 0 : S.day;
+    var chips = T.days.map(function (x, i) { return '<button type="button" class="dc' + (x.id === td ? " sel" : "") + '" data-tday="' + x.id + '" style="background:' + DAYC[i][0] + ';border-color:' + DAYC[i][1] + ';box-shadow:0 3px 0 ' + DAYC[i][1] + '"><b>Day ' + x.id + '</b>' + esc(x.date) + '</button>'; }).join("") +
+      '<button type="button" class="dc' + (td === 0 ? " sel" : "") + '" data-tday="0" style="background:#FFE8DF;border-color:#FFC9B5;box-shadow:0 3px 0 #FFC9B5"><b>通用</b>補充說明</button>';
     var body = "";
     if (td === 0) {
-      body = '<p style="margin:4px 0 20px;font-size:14.5px;color:#7F6A5A">機場、飯店、Suica 這些每天都會用到的重點。想看哪一天怎麼搭，點上面的 Day。</p><section style="display:grid;gap:22px">' + T.transit.map(cardHTML).join("") + '</section>';
+      body = '<p style="margin:4px 0 20px;font-size:14.5px;color:#7F6A5A">這裡只是補充說明，不用每天看。想知道某一天怎麼搭，點上面的 Day 就好。下面是機場、飯店出口、巴士、Suica 的小提醒。</p><section style="display:grid;gap:22px">' + T.transit.map(cardHTML).join("") + '</section>';
     } else {
       var d = T.days[td - 1], c = DAYC[td - 1], pts = mainPoints(d), cardIds = [], seen = {};
       d.items.forEach(function (it) { var r = routeFor(d.id, it); if (r.indexOf("day-") !== 0 && !seen[r]) { seen[r] = 1; cardIds.push(r); } });
@@ -346,10 +356,8 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
         (cards ? '<h2 style="margin:32px 0 14px">這天會用到</h2><section style="display:grid;gap:22px">' + cards + '</section>' : "") +
         '<a class="how" style="margin-top:22px;padding:2px 14px 2px 10px" href="#plan/' + d.id + '">' + ic("plan") + '回 Day ' + d.id + ' 行程</a>';
     }
-    $("#page-transit").innerHTML = back + '<h2 style="margin-top:6px">交通攻略</h2><div class="dscroll" id="tscroll">' + chips + '</div>' + body;
+    $("#page-transit").innerHTML = '<h2 style="margin-top:6px">交通攻略</h2><div class="dscroll" id="tscroll">' + chips + '</div>' + liveHTML() + body;
     var sel = $("#tscroll .sel"); if (sel) $("#tscroll").scrollLeft = sel.offsetLeft - 16;
-    var fab = $("#fab");
-    if (o) { fab.innerHTML = ic("back") + "返回 Day " + o.day + " 行程"; fab.href = "#plan/" + o.day; }
   }
   $("#page-transit").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-tday]"); if (!b) return;
@@ -375,10 +383,10 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     }).join("");
     var pct = total ? Math.round(got / total * 100) : 0;
     var head = isShop ?
-      '<h2 style="margin-top:6px">購物清單</h2><section style="background:#FFF3F6;border:2px solid #FFCBD9;border-radius:24px;box-shadow:0 3px 0 #FFCBD9;padding:14px 18px"><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:15px;font-weight:700">已買</span><span style="font-size:34px;font-weight:900;line-height:1.2">' + got + '</span><span style="font-weight:700">/ ' + total + '</span><span class="cap c-wh" style="margin-left:auto;font-size:12.5px">打勾就會記住</span></div><div class="pbar" style="margin-top:6px"><i style="width:' + pct + '%;background-color:#FF9DB8"></i></div></section>' :
-      '<h2 style="margin-top:6px">預約追蹤</h2><section style="background:#EFEAF9;border:2px solid #D9CBF2;border-radius:24px;box-shadow:0 3px 0 #D9CBF2;padding:14px 18px"><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:15px;font-weight:700">已訂</span><span style="font-size:34px;font-weight:900;line-height:1.2">' + got + '</span><span style="font-weight:700">/ ' + total + '</span><span class="cap c-wh" style="margin-left:auto;font-size:12.5px">訂好就打勾</span></div><div class="pbar" style="margin-top:6px"><i style="width:' + pct + '%;background-color:#B9A3E3"></i></div></section>';
+      '<section style="background:#FFF3F6;border:2px solid #FFCBD9;border-radius:24px;box-shadow:0 3px 0 #FFCBD9;padding:14px 18px"><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:15px;font-weight:700">已買</span><span style="font-size:34px;font-weight:900;line-height:1.2">' + got + '</span><span style="font-weight:700">/ ' + total + '</span><span class="cap c-wh" style="margin-left:auto;font-size:12.5px">打勾就會記住</span></div><div class="pbar" style="margin-top:6px"><i style="width:' + pct + '%;background-color:#FF9DB8"></i></div></section>' :
+      '<section style="background:#EFEAF9;border:2px solid #D9CBF2;border-radius:24px;box-shadow:0 3px 0 #D9CBF2;padding:14px 18px"><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:15px;font-weight:700">已訂</span><span style="font-size:34px;font-weight:900;line-height:1.2">' + got + '</span><span style="font-weight:700">/ ' + total + '</span><span class="cap c-wh" style="margin-left:auto;font-size:12.5px">訂好就打勾</span></div><div class="pbar" style="margin-top:6px"><i style="width:' + pct + '%;background-color:#B9A3E3"></i></div></section>';
     var vs = isShop ? '<section style="margin-top:20px;background:#FFE6D4;border:2.5px dashed #FFB27A;border-radius:22px;padding:14px 18px"><div style="font-weight:900;font-size:17px">' + esc(T.shoppingNote.title) + '</div><p style="margin:2px 0 0;font-size:14.5px">' + esc(T.shoppingNote.text) + '</p></section>' : "";
-    $("#page-" + kind).innerHTML = head + '<section style="display:grid;gap:18px;margin-top:20px">' + groups + '</section>' + vs + '<button class="resetbtn" type="button" data-reset="' + kind + '">清除全部打勾</button>';
+    $("#toolbody").innerHTML = head + '<section style="display:grid;gap:18px;margin-top:20px">' + groups + '</section>' + vs + '<button class="resetbtn" type="button" data-reset="' + kind + '">清除全部打勾</button>';
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("button.hit[data-key]");
@@ -388,7 +396,7 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
 
   /* ======================= 匯率 ======================= */
   function renderFx() {
-    $("#page-fx").innerHTML = '<h2 style="margin-top:6px">匯率計算機</h2>' +
+    $("#toolbody").innerHTML = 
       '<section style="position:relative;background:#FFF0B3;border:2px solid #EFD27A;border-radius:26px;box-shadow:0 4px 0 #EFD27A;padding:20px 18px 18px"><div class="tape" style="width:70px;left:24px;top:-11px;background:#FFCBD9;transform:rotate(-3deg)"></div>' +
       '<label for="jpy" style="font-weight:900;font-size:15px">日圓</label><div class="fxin" style="margin-top:2px"><span class="cap" style="background:#FFE27A;border-color:#EFC94F;color:#5E4800;font-weight:900">JPY ¥</span><input id="jpy" type="number" inputmode="decimal" min="0" value="10000"></div>' +
       '<div style="display:flex;justify-content:center;margin:6px 0">' + ic("swap", "width:26px;height:26px") + '</div>' +
@@ -417,30 +425,39 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     fromJ(); table();
   }
 
+  /* ======================= 工具（購物／預約／匯率）======================= */
+  var TOOLS = [["shop", "購物", "#E3F1FD", "#BCDDF7"], ["book", "預約", "#EFEAF9", "#D9CBF2"], ["fx", "匯率", "#FFF0B3", "#EFD27A"]];
+  function renderTools() {
+    var chips = TOOLS.map(function (t) { return '<button type="button" class="dc' + (S.tool === t[0] ? " sel" : "") + '" data-tool="' + t[0] + '" style="flex:1;width:auto;font-size:16px;font-weight:900;padding:10px 4px;background:' + t[2] + ';border-color:' + t[3] + ';box-shadow:0 3px 0 ' + t[3] + '">' + t[1] + '</button>'; }).join("");
+    $("#page-tools").innerHTML = '<h2 style="margin-top:6px">清單與工具</h2><div style="display:flex;gap:10px;padding:6px 2px 14px">' + chips + '</div><div id="toolbody"></div>';
+    if (S.tool === "fx") renderFx(); else renderChecklist(S.tool);
+  }
+  $("#page-tools").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-tool]"); if (!b) return;
+    location.hash = "#tools/" + b.dataset.tool;
+  });
+
   /* ======================= 路由 ======================= */
-  var RENDER = { home: renderHome, plan: renderPlan, transit: renderTransit, shop: function () { renderChecklist("shop"); }, book: function () { renderChecklist("book"); }, fx: renderFx };
-  var fxDone = false;
+  var RENDER = { home: renderHome, plan: renderPlan, transit: renderTransit, tools: renderTools };
   function route() {
     var parts = (location.hash || "#home").slice(1).split("/"), h = parts[0], arg = parts[1];
+    if (h === "shop" || h === "book" || h === "fx") { arg = h; h = "tools"; }
     if (!RENDER[h]) { h = "home"; arg = null; }
-    if (h === "transit" && arg) { var m = /^day-(\d)$/.exec(arg); if (m && +m[1] >= 1 && +m[1] <= T.days.length) S.tday = +m[1]; else S.tday = 0; }
-    if (h === "plan" && arg && +arg >= 1 && +arg <= T.days.length) S.day = +arg;
+    if (h === "transit" && arg) { var m = /^day-(\d)$/.exec(arg); if (m && +m[1] >= 1 && +m[1] <= T.days.length) { S.day = +m[1]; S.tgen = false; } else S.tgen = true; }
+    if (h === "plan" && arg && +arg >= 1 && +arg <= T.days.length) { S.day = +arg; S.tgen = false; }
+    if (h === "tools" && (arg === "shop" || arg === "book" || arg === "fx")) S.tool = arg;
     $$(".page").forEach(function (p) { p.classList.toggle("on", p.id === "page-" + h); });
     $$("#nav a").forEach(function (a) {
       var on = a.dataset.tab === h; a.classList.toggle("on", on);
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
       a.firstChild.style.background = on ? a.dataset.bg : "";
     });
-    if (h !== "fx" || !fxDone) { RENDER[h](); if (h === "fx") fxDone = true; }
-    $("#fab").classList.toggle("on", h === "transit" && !!S.origin);
+    RENDER[h]();
     var target = null;
     if (h === "transit" && arg && !/^day-|^all$/.test(arg)) target = $("#tr-" + arg);
-    else if (h === "plan" && S.origin && S.origin.day === S.day && S.origin.idx != null && S.backFlag) target = $("#stop-" + S.origin.day + "-" + S.origin.idx);
-    S.backFlag = false;
     if (target) { target.classList.add("hl"); if (target.classList.contains("stop")) target.classList.add("flash"); target.scrollIntoView({ block: "start" }); }
     else window.scrollTo(0, 0);
   }
-  document.addEventListener("click", function (e) { if (e.target.closest("[data-back], #fab")) S.backFlag = true; });
   var lastY = window.scrollY, navEl = $("#nav");
   function setNav(hide) { navEl.classList.toggle("hide", hide); document.body.classList.toggle("nav-hide", hide); }
   window.addEventListener("scroll", function () {
