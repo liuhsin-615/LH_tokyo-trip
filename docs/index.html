@@ -125,6 +125,18 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
 .leaflet-popup-content{margin:10px 14px;font-weight:700;line-height:1.5}
 .pop a.go{display:inline-flex;align-items:center;margin-top:6px;padding:4px 14px;border-radius:999px;background:#FFF0B3;border:2px solid #EFC94F;font-weight:900;font-size:14px;color:#685242;text-decoration:none}
 .leaflet-container a.go{color:#685242}
+textarea{font-family:inherit}
+.ebtn{flex:none;margin-left:auto;width:36px;height:36px;border-radius:50%;border:2px solid #E8DCCF;background:#fff;display:grid;place-items:center;padding:0}
+.ebtn svg.i{width:18px;height:18px}.ebtn.has{background:#FFF0B3;border-color:#EFC94F}
+.mynote{margin-top:8px;background:#FFF0B3;border:2px solid #EFC94F;border-radius:14px;padding:6px 12px;font-weight:700;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.editor{margin-top:10px;background:#FFFBEE;border:2px dashed #EFC94F;border-radius:16px;padding:10px}
+.editor label{display:block;font-size:13px;font-weight:700;margin:6px 0 3px}
+.editor input,.editor textarea,.pad textarea{width:100%;border:2px solid #E8DCCF;border-radius:12px;padding:8px 10px;font-size:16px;line-height:1.5;background:#fff;color:#685242}
+.editor input:focus,.editor textarea:focus,.pad textarea:focus{outline:none;border-color:#EFC94F}
+.qk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.qk button,.ebt{border:2px solid #E8DCCF;background:#fff;border-radius:999px;padding:2px 12px;min-height:38px;font-weight:700;font-size:14px}
+.ebt.ok{background:#FFF0B3;border-color:#EFC94F;font-weight:900}
+.pad textarea{min-height:46vh;background:#FFFEF6;border-color:#EFC94F}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
@@ -162,6 +174,7 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
 
   /* ---------- 向量圖示（跟畫布設計稿同一套）---------- */
   var IC = {
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',
     home: '<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/>',
     plan: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',
     train: '<path d="M7 3h10a2 2 0 012 2v9a3 3 0 01-3 3H8a3 3 0 01-3-3V5a2 2 0 012-2zM5 10h14M8.5 14h.01M15.5 14h.01M8 21l2-4M16 21l-2-4"/>',
@@ -197,7 +210,7 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
   $("#nav").innerHTML = TABS.map(function (t) { return '<a href="#' + t[0] + '" data-tab="' + t[0] + '" data-bg="' + t[3] + '"><b>' + ic(t[2]) + '</b>' + t[1] + '</a>'; }).join("");
 
   /* ---------- 狀態 ---------- */
-  var S = { dhOpen: false, tdhOpen: false, open: {}, day: 1, tgen: false, tool: "shop", pri: { must: true, want: true, maybe: true } };
+  var S = { editing: null, dhOpen: false, tdhOpen: false, open: {}, day: 1, tgen: false, tool: "shop", pri: { must: true, want: true, maybe: true } };
 
   /* ======================= 總覽 ======================= */
   function ticket(f, bg, bd) {
@@ -279,14 +292,23 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     if (it.tr) tags += '<span class="cap c-sk" style="font-size:12.5px;padding:0 10px;line-height:1.55">' + esc(it.tr) + '</span>';
     (it.pay || []).forEach(function (x) { tags += '<span class="cap ' + PAYC[x.k] + '" style="font-size:12.5px;padding:0 10px;line-height:1.55">' + esc(x.t) + '</span>'; });
     var spots = (it.spots || []).map(function (s) { return '<a class="spot" href="' + searchUrl(s.q) + '" target="_blank" rel="noopener">' + esc(s.n) + '</a>'; }).join("");
-    var name = it.map === false ? '<span style="font-weight:900;font-size:16.5px;line-height:1.45">' + esc(it.n) + '</span>' :
+    var ekey = d.id + "|" + it.n, mine = store.get("edit", {})[ekey] || {}, editing = S.editing === ekey;
+    var name = mine.name ? '<span style="font-weight:900;font-size:16.5px;line-height:1.45">' + esc(mine.name) + '</span>' :
+      it.map === false ? '<span style="font-weight:900;font-size:16.5px;line-height:1.45">' + esc(it.n) + '</span>' :
       '<a class="nm" href="' + searchUrl(it.q || it.n) + '" target="_blank" rel="noopener">' + esc(it.n) + '</a>' + ic("search", "width:16px;height:16px;stroke:#2D5F8A");
     return '<li class="stop ' + P[0] + '" id="stop-' + d.id + '-' + idx + '"><div class="when">' + esc(it.t || "") + '</div><div class="kd" aria-hidden="true">' + ic(KIND[it.k] || "torii") + '</div>' +
       '<div class="sc"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px">' + name + '<span class="cap ' + P[2] + '" style="font-size:12.5px;padding:0 10px">' + P[1] + '</span></div>' +
+      (mine.name ? '<p style="margin:0;font-size:12.5px;color:#7F6A5A;text-decoration:line-through">原本：' + esc(it.n) + '</p>' : "") +
       (it.note ? '<p style="margin:2px 0 0;font-size:14px">' + esc(it.note) + '</p>' : "") +
+      (mine.note ? '<div class="mynote">' + ic("edit", "width:15px;height:15px;vertical-align:-2px;margin-right:4px") + esc(mine.note) + '</div>' : "") +
       (spots ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">' + spots + '</div>' : "") +
       '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center">' + tags +
-      dirBtn(d, it) + '</div></div></li>';
+      dirBtn(d, it) + '<button type="button" class="ebtn' + ((mine.name || mine.note) ? " has" : "") + '" data-edit="' + esc(ekey) + '" aria-label="修改或備註：' + esc(it.n) + '" aria-expanded="' + editing + '">' + ic("edit") + '</button></div>' +
+      (editing ? '<div class="editor" data-ekey="' + esc(ekey) + '"><label>改成（顯示名稱，不改就留空）</label><input type="text" class="e-name" value="' + esc(mine.name || "") + '" placeholder="' + esc(it.n) + '">' +
+        '<label>我的備註</label><textarea class="e-note" rows="2" placeholder="例如：改去別家、已取消">' + esc(mine.note || "") + '</textarea>' +
+        '<div class="qk"><button type="button" data-q="改去別家">改去別家</button><button type="button" data-q="已取消">已取消</button><button type="button" data-q="已訂位">已訂位</button><button type="button" data-q="已去過">已去過</button><button type="button" data-q="改時間：">改時間</button></div>' +
+        '<div class="qk"><button type="button" class="ebt ok" data-esave="1">儲存</button><button type="button" class="ebt" data-ecancel="1">取消</button><button type="button" class="ebt" data-ereset="1">恢復原狀</button></div></div>' : "") +
+      '</div></li>';
   }
   function renderPlan() {
     var d = T.days[S.day - 1], cnt = { must: 0, want: 0, maybe: 0 };
@@ -309,6 +331,23 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     var sel = $("#dscroll .sel"); if (sel && sel.scrollIntoView) { var box = $("#dscroll"); box.scrollLeft = sel.offsetLeft - 16; }
   }
   $("#page-plan").addEventListener("click", function (e) {
+    var y0 = window.scrollY;
+    var eb = e.target.closest("button[data-edit]");
+    if (eb) { S.editing = S.editing === eb.dataset.edit ? null : eb.dataset.edit; renderPlan(); window.scrollTo(0, y0); return; }
+    var ed = e.target.closest(".editor");
+    if (ed) {
+      var qb = e.target.closest("button[data-q]");
+      if (qb) { var ta = $(".e-note", ed), v = qb.dataset.q; ta.value = ta.value ? ta.value.replace(/\s+$/, "") + "\n" + v : v; ta.focus(); return; }
+      var all = store.get("edit", {}), k = ed.dataset.ekey;
+      if (e.target.closest("[data-esave]")) {
+        var nm = $(".e-name", ed).value.trim(), nt = $(".e-note", ed).value.trim();
+        if (nm || nt) all[k] = { name: nm, note: nt }; else delete all[k];
+        store.set("edit", all); S.editing = null; renderPlan(); window.scrollTo(0, y0); return;
+      }
+      if (e.target.closest("[data-ereset]")) { delete all[k]; store.set("edit", all); S.editing = null; renderPlan(); window.scrollTo(0, y0); return; }
+      if (e.target.closest("[data-ecancel]")) { S.editing = null; renderPlan(); window.scrollTo(0, y0); return; }
+      return;
+    }
     var h = e.target.closest("button.dhh");
     if (h) { var sec = h.parentNode, o = !sec.classList.contains("open"); sec.classList.toggle("open", o); h.setAttribute("aria-expanded", o); S.dhOpen = o; return; }
     var b = e.target.closest("button.dc"); if (b) { S.day = +b.dataset.day; S.tgen = false; location.hash = "#plan/" + S.day; return; }
@@ -467,6 +506,25 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     var head = '<section style="background:#FFE8DF;border:2px solid #FFC9B5;border-radius:24px;box-shadow:0 3px 0 #FFC9B5;padding:14px 18px"><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:15px;font-weight:700">已打包</span><span style="font-size:34px;font-weight:900;line-height:1.2">' + got + '</span><span style="font-weight:700">/ ' + total + '</span><span class="cap c-wh" style="margin-left:auto;font-size:12.5px">打勾就會記住</span></div><div class="pbar" style="margin-top:6px"><i style="width:' + pct + '%;background-color:#FFB27A"></i></div></section>';
     $("#toolbody").innerHTML = head + '<section style="display:grid;gap:18px;margin-top:20px">' + groups + '</section><button class="resetbtn" type="button" data-reset="pack">清除全部打勾</button>';
   }
+  function renderNote() {
+    $("#toolbody").innerHTML = '<p style="margin:4px 0 10px;font-size:14.5px;color:#7F6A5A">臨時改的行程、購物備註都可以記在這裡，打字就會自動存在這支手機的瀏覽器裡。</p>' +
+      '<div class="pad"><textarea id="padtxt" placeholder="例如：1/9 叙々苑改 20:30，已打電話確認" aria-label="臨時變動記事本"></textarea></div>' +
+      '<div class="qk" style="align-items:center"><button type="button" class="ebt" id="padtime">插入日期時間</button><button type="button" class="ebt" id="padclr">清空</button><span id="padst" style="font-size:13px;color:#7F6A5A;margin-left:auto">已自動儲存</span></div>';
+    var ta = $("#padtxt"), st = $("#padst"), clr = $("#padclr"), tm;
+    ta.value = store.get("pad", "");
+    function save() { store.set("pad", ta.value); st.textContent = "已自動儲存"; }
+    ta.addEventListener("input", function () { st.textContent = "儲存中…"; clearTimeout(tm); tm = setTimeout(save, 300); });
+    ta.addEventListener("blur", save);
+    $("#padtime").addEventListener("click", function () {
+      var n = new Date(), z = function (x) { return (x < 10 ? "0" : "") + x; };
+      var line = "【" + (n.getMonth() + 1) + "/" + n.getDate() + " " + z(n.getHours()) + ":" + z(n.getMinutes()) + "】";
+      ta.value = (ta.value && !/\n$/.test(ta.value) ? ta.value + "\n" : ta.value) + line; ta.focus(); save();
+    });
+    clr.addEventListener("click", function () {
+      if (clr.dataset.sure) { ta.value = ""; save(); clr.textContent = "清空"; delete clr.dataset.sure; }
+      else { clr.dataset.sure = 1; clr.textContent = "再按一次確定清空"; setTimeout(function () { clr.textContent = "清空"; delete clr.dataset.sure; }, 3000); }
+    });
+  }
   function renderLinks() {
     var cs = [["#FFF3F6", "#FFCBD9"], ["#E3F1FD", "#BCDDF7"], ["#FFE6D4", "#FFD0AE"], ["#E6F7EE", "#BFE3CE"]];
     $("#toolbody").innerHTML = '<p style="margin:4px 0 14px;font-size:14.5px;color:#7F6A5A">點了會在新分頁開啟官方網站。</p><section style="display:grid;gap:14px">' + T.links.map(function (l, i) {
@@ -514,11 +572,11 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
   }
 
   /* ======================= 工具（購物／預約／匯率）======================= */
-  var TOOLS = [["shop", "購物", "#E3F1FD", "#BCDDF7"], ["book", "預約", "#EFEAF9", "#D9CBF2"], ["fx", "匯率", "#FFF0B3", "#EFD27A"], ["pack", "行李", "#FFE8DF", "#FFC9B5"], ["link", "網址", "#E8F0ED", "#BFD3CB"]];
+  var TOOLS = [["shop", "購物", "#E3F1FD", "#BCDDF7"], ["book", "預約", "#EFEAF9", "#D9CBF2"], ["fx", "匯率", "#FFF0B3", "#EFD27A"], ["pack", "行李", "#FFE8DF", "#FFC9B5"], ["link", "網址", "#E8F0ED", "#BFD3CB"], ["note", "記事", "#FFF0B3", "#EFD27A"]];
   function renderTools() {
-    var chips = TOOLS.map(function (t) { return '<button type="button" class="dc' + (S.tool === t[0] ? " sel" : "") + '" data-tool="' + t[0] + '" style="flex:1;width:auto;font-size:16px;font-weight:900;padding:10px 4px;background:' + t[2] + ';border-color:' + t[3] + ';box-shadow:0 3px 0 ' + t[3] + '">' + t[1] + '</button>'; }).join("");
-    $("#page-tools").innerHTML = '<h2 style="margin-top:6px">清單與工具</h2><div style="display:flex;gap:10px;padding:6px 2px 14px">' + chips + '</div><div id="toolbody"></div>';
-    if (S.tool === "fx") renderFx(); else if (S.tool === "pack") renderPack(); else if (S.tool === "link") renderLinks(); else renderChecklist(S.tool);
+    var chips = TOOLS.map(function (t) { return '<button type="button" class="dc' + (S.tool === t[0] ? " sel" : "") + '" data-tool="' + t[0] + '" style="flex:1;width:auto;min-width:0;font-size:15px;font-weight:900;padding:10px 2px;background:' + t[2] + ';border-color:' + t[3] + ';box-shadow:0 3px 0 ' + t[3] + '">' + t[1] + '</button>'; }).join("");
+    $("#page-tools").innerHTML = '<h2 style="margin-top:6px">清單與工具</h2><div style="display:flex;gap:6px;padding:6px 2px 14px">' + chips + '</div><div id="toolbody"></div>';
+    if (S.tool === "fx") renderFx(); else if (S.tool === "pack") renderPack(); else if (S.tool === "link") renderLinks(); else if (S.tool === "note") renderNote(); else renderChecklist(S.tool);
   }
   $("#page-tools").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-tool]"); if (!b) return;
@@ -533,7 +591,7 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     if (!RENDER[h]) { h = "home"; arg = null; }
     if (h === "transit" && arg) { var m = /^day-(\d)$/.exec(arg); if (m && +m[1] >= 1 && +m[1] <= T.days.length) { S.day = +m[1]; S.tgen = false; } else S.tgen = true; }
     if (h === "plan" && arg && +arg >= 1 && +arg <= T.days.length) { S.day = +arg; S.tgen = false; }
-    if (h === "tools" && (arg === "shop" || arg === "book" || arg === "fx" || arg === "pack" || arg === "link")) S.tool = arg;
+    if (h === "tools" && (arg === "shop" || arg === "book" || arg === "fx" || arg === "pack" || arg === "link" || arg === "note")) S.tool = arg;
     $$(".page").forEach(function (p) { p.classList.toggle("on", p.id === "page-" + h); });
     $$("#nav a").forEach(function (a) {
       var on = a.dataset.tab === h; a.classList.toggle("on", on);
