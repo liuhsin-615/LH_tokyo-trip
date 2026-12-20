@@ -19,7 +19,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:#685242;stroke-width:2;stroke-line
 .shell{max-width:560px;margin:0 auto;padding:0 16px calc(120px + env(safe-area-inset-bottom))}
 .cap{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:2px 12px;border-radius:999px;line-height:1.6;border:1.5px solid transparent}
 .c-pk{background:#FFF3F6;color:#884564;border-color:#FFCBD9}.c-ap{background:#FFE6D4;color:#8F4A1B;border-color:#FFB27A}.c-lm{background:#FFF6CC;color:#6F5600;border-color:#EFC94F}
-.c-sk{background:#D6E6F2;color:#2D5F8A;border-color:#5E9FD4}.c-lv{background:#EFEAF9;color:#685A8E;border-color:#D9CBF2}.c-wh{background:#fff;border-color:#E8DCCF}
+.c-sk{background:#D6E6F2;color:#2D5F8A;border-color:#5E9FD4}.c-lv{background:#EFEAF9;color:#685A8E;border-color:#D9CBF2}.c-wh{background:#fff;border-color:#E8DCCF}.c-sg{background:#E8F0ED;color:#5B5247;border-color:#BFD3CB}
 h2{margin:0 0 12px;font-size:21px;font-weight:900;display:flex;align-items:center}
 h2::before{content:"";width:12px;height:12px;border-radius:50%;background:#FFBBCE;box-shadow:14px 0 0 #FFE27A,28px 0 0 #D6E6F2;margin-right:42px}
 .tape{position:absolute;height:22px;border-radius:3px;opacity:.9}
@@ -52,9 +52,9 @@ h2::before{content:"";width:12px;height:12px;border-radius:50%;background:#FFBBC
 .dc b{display:block;font-size:15px}.dc.sel{border-color:#685242;box-shadow:0 3px 0 #685242!important;transform:translateY(-2px)}
 .pfs{display:flex;gap:6px;margin:6px 0 14px}
 .pf{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:2px solid #E8DCCF;background:#fff;border-radius:999px;padding:3px 6px;font-weight:700;font-size:clamp(11.5px,3.3vw,13.5px);min-height:38px;white-space:nowrap}
-.pf.on.pm{background:#FFBBCE;border-color:#E58BA6}.pf.on.pw{background:#FFE27A;border-color:#EFC94F}.pf.on.px{background:#E8DCCF;border-color:#B9A797}
+.pf.on.pm{background:#FFBBCE;border-color:#E58BA6}.pf.on.pw{background:#FFE27A;border-color:#EFC94F}.pf.on.px{background:#E8F0ED;border-color:#BFD3CB}
 .pd{flex:none;width:11px;height:11px;border-radius:50%;border:2px solid}
-.pm .pd,.pd.pm{background:#FFBBCE;border-color:#884564}.pw .pd,.pd.pw{background:#FFE27A;border-color:#B8932A}.px .pd,.pd.px{background:#fff;border-color:#9A8576}
+.pm .pd,.pd.pm{background:#FFBBCE;border-color:#884564}.pw .pd,.pd.pw{background:#FFE27A;border-color:#B8932A}.px .pd,.pd.px{background:#E8F0ED;border-color:#8FA79C}
 .dh{border-radius:24px;border:2px solid;padding:10px 12px 10px 16px}
 .dhh,.acc{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:0;text-align:left;min-height:48px}
 .dhh .dtl{flex:1;min-width:0}
@@ -73,7 +73,7 @@ h2::before{content:"";width:12px;height:12px;border-radius:50%;background:#FFBBC
 .when{text-align:right;font-weight:900;font-size:12.5px;color:#7F6A5A;padding-top:6px;line-height:1.3}
 .kd{width:34px;height:34px;border-radius:50%;border:2.5px solid;display:grid;place-items:center;background:#fff;z-index:1}
 .kd svg.i{width:18px;height:18px}
-.pm .kd{border-color:#FFBBCE;background:#FFF3F6}.pw .kd{border-color:#EFC94F;background:#FFF6CC}.px .kd{border-color:#E8DCCF}
+.pm .kd{border-color:#FFBBCE;background:#FFF3F6}.pw .kd{border-color:#EFC94F;background:#FFF6CC}.px .kd{border-color:#BFD3CB;background:#F3F8F6}
 .sc{background:#fff;border:2px solid #E8DCCF;border-left-width:6px;border-radius:18px;padding:10px 12px;box-shadow:0 2px 0 #E8DCCF;min-width:0}
 .pm .sc{border-left-color:#FFBBCE}.pw .sc{border-left-color:#EFC94F}
 .nm{font-weight:900;font-size:16.5px;line-height:1.45;border-bottom:2px dotted #5E9FD4;overflow-wrap:anywhere}
@@ -256,7 +256,7 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
   }
 
   /* ======================= 行程 ======================= */
-  var PRI = { must: ["pm", "必去", "c-pk"], want: ["pw", "想去", "c-lm"], maybe: ["px", "有空再去", "c-wh"] };
+  var PRI = { must: ["pm", "必去", "c-pk"], want: ["pw", "想去", "c-lm"], maybe: ["px", "有空再去", "c-sg"] };
   var PAYC = { cash: "c-ap", card: "c-sk", res: "c-lv", warn: "c-lm" };
   function routeFor(day, it) {
     if (it.route) return it.route;
@@ -452,12 +452,34 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     var vs = "";
     $("#toolbody").innerHTML = head + '<section style="display:grid;gap:18px;margin-top:20px">' + groups + '</section>' + vs + '<button class="resetbtn" type="button" data-reset="' + kind + '">清除全部打勾</button>';
   }
+  function renderPack() {
+    var set = store.get("pack", {}), total = 0, got = 0, gcs = [1, 2, 3, 4];
+    var groups = T.packing.map(function (g, gi) {
+      var n = 0;
+      var rows = g.items.map(function (i) {
+        var on = !!set[i.id]; total++; if (on) { got++; n++; }
+        return '<div class="row' + (on ? " on" : "") + '"><button class="hit" type="button" data-key="pack" data-id="' + i.id + '" aria-pressed="' + on + '" aria-label="標記已帶：' + esc(i.n) + '"><span class="ck' + (on ? " on" : "") + '"></span></button><div class="tx"><span class="tt">' + esc(i.n) + '</span>' + (i.note ? '<span class="sub">' + esc(i.note) + '</span>' : "") + '</div></div>';
+      }).join("");
+      var key = "pack:" + gi, open = !!S.open[key];
+      return '<div class="grp g' + gcs[gi % 4] + (open ? " open" : "") + '" data-key="' + key + '"><button type="button" class="acc" aria-expanded="' + open + '"><span class="accttl">' + esc(g.title) + '</span><span class="cap c-wh">' + n + '/' + g.items.length + '</span><span class="chev">' + ic("chev") + '</span></button><div class="accbody"><div class="accin">' + rows + '</div></div></div>';
+    }).join("");
+    var pct = total ? Math.round(got / total * 100) : 0;
+    var head = '<section style="background:#FFE8DF;border:2px solid #FFC9B5;border-radius:24px;box-shadow:0 3px 0 #FFC9B5;padding:14px 18px"><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:15px;font-weight:700">已打包</span><span style="font-size:34px;font-weight:900;line-height:1.2">' + got + '</span><span style="font-weight:700">/ ' + total + '</span><span class="cap c-wh" style="margin-left:auto;font-size:12.5px">打勾就會記住</span></div><div class="pbar" style="margin-top:6px"><i style="width:' + pct + '%;background-color:#FFB27A"></i></div></section>';
+    $("#toolbody").innerHTML = head + '<section style="display:grid;gap:18px;margin-top:20px">' + groups + '</section><button class="resetbtn" type="button" data-reset="pack">清除全部打勾</button>';
+  }
+  function renderLinks() {
+    var cs = [["#FFF3F6", "#FFCBD9"], ["#E3F1FD", "#BCDDF7"], ["#FFE6D4", "#FFD0AE"], ["#E6F7EE", "#BFE3CE"]];
+    $("#toolbody").innerHTML = '<p style="margin:4px 0 14px;font-size:14.5px;color:#7F6A5A">點了會在新分頁開啟官方網站。</p><section style="display:grid;gap:14px">' + T.links.map(function (l, i) {
+      var c = cs[i % cs.length];
+      return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;background:' + c[0] + ';border:2px solid ' + c[1] + ';border-radius:22px;box-shadow:0 3px 0 ' + c[1] + ';padding:12px 14px;min-height:68px"><span style="width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none">' + ic(l.icon || "pin") + '</span><span style="line-height:1.4;min-width:0"><b style="font-size:16px">' + esc(l.n) + '</b><span style="display:block;font-size:13px;font-weight:500">' + esc(l.note) + '</span></span></a>';
+    }).join("") + '</section>';
+  }
   document.addEventListener("click", function (e) {
     var ac = e.target.closest("button.acc");
     if (ac) { var g = ac.parentNode, o = !g.classList.contains("open"); g.classList.toggle("open", o); ac.setAttribute("aria-expanded", o); S.open[g.dataset.key] = o; return; }
     var b = e.target.closest("button.hit[data-key]");
-    if (b) { var set = store.get(b.dataset.key, {}); if (set[b.dataset.id]) delete set[b.dataset.id]; else set[b.dataset.id] = 1; store.set(b.dataset.key, set); var y = window.scrollY; renderChecklist(b.dataset.key); window.scrollTo(0, y); return; }
-    b = e.target.closest("[data-reset]"); if (b) { store.set(b.dataset.reset, {}); renderChecklist(b.dataset.reset); }
+    if (b) { var set = store.get(b.dataset.key, {}); if (set[b.dataset.id]) delete set[b.dataset.id]; else set[b.dataset.id] = 1; store.set(b.dataset.key, set); var y = window.scrollY; (b.dataset.key === "pack" ? renderPack : renderChecklist)(b.dataset.key); window.scrollTo(0, y); return; }
+    b = e.target.closest("[data-reset]"); if (b) { store.set(b.dataset.reset, {}); (b.dataset.reset === "pack" ? renderPack : renderChecklist)(b.dataset.reset); }
   });
 
   /* ======================= 匯率 ======================= */
@@ -492,11 +514,11 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
   }
 
   /* ======================= 工具（購物／預約／匯率）======================= */
-  var TOOLS = [["shop", "購物", "#E3F1FD", "#BCDDF7"], ["book", "預約", "#EFEAF9", "#D9CBF2"], ["fx", "匯率", "#FFF0B3", "#EFD27A"]];
+  var TOOLS = [["shop", "購物", "#E3F1FD", "#BCDDF7"], ["book", "預約", "#EFEAF9", "#D9CBF2"], ["fx", "匯率", "#FFF0B3", "#EFD27A"], ["pack", "行李", "#FFE8DF", "#FFC9B5"], ["link", "網址", "#E8F0ED", "#BFD3CB"]];
   function renderTools() {
     var chips = TOOLS.map(function (t) { return '<button type="button" class="dc' + (S.tool === t[0] ? " sel" : "") + '" data-tool="' + t[0] + '" style="flex:1;width:auto;font-size:16px;font-weight:900;padding:10px 4px;background:' + t[2] + ';border-color:' + t[3] + ';box-shadow:0 3px 0 ' + t[3] + '">' + t[1] + '</button>'; }).join("");
     $("#page-tools").innerHTML = '<h2 style="margin-top:6px">清單與工具</h2><div style="display:flex;gap:10px;padding:6px 2px 14px">' + chips + '</div><div id="toolbody"></div>';
-    if (S.tool === "fx") renderFx(); else renderChecklist(S.tool);
+    if (S.tool === "fx") renderFx(); else if (S.tool === "pack") renderPack(); else if (S.tool === "link") renderLinks(); else renderChecklist(S.tool);
   }
   $("#page-tools").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-tool]"); if (!b) return;
@@ -511,7 +533,7 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     if (!RENDER[h]) { h = "home"; arg = null; }
     if (h === "transit" && arg) { var m = /^day-(\d)$/.exec(arg); if (m && +m[1] >= 1 && +m[1] <= T.days.length) { S.day = +m[1]; S.tgen = false; } else S.tgen = true; }
     if (h === "plan" && arg && +arg >= 1 && +arg <= T.days.length) { S.day = +arg; S.tgen = false; }
-    if (h === "tools" && (arg === "shop" || arg === "book" || arg === "fx")) S.tool = arg;
+    if (h === "tools" && (arg === "shop" || arg === "book" || arg === "fx" || arg === "pack" || arg === "link")) S.tool = arg;
     $$(".page").forEach(function (p) { p.classList.toggle("on", p.id === "page-" + h); });
     $$("#nav a").forEach(function (a) {
       var on = a.dataset.tab === h; a.classList.toggle("on", on);

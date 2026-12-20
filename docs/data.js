@@ -300,5 +300,45 @@ window.TRIP = {
       { id: "b-sky", n: "晴空塔＋SKY HOP BUS 套票", date: "1/12", note: "前一天（1/11）23:59 前要訂", q: "東京スカイツリー" },
       { id: "b-disney", n: "迪士尼海洋門票", date: "1/8", note: "Day 3，先買好門票", q: "東京ディズニーシー" }
     ] }
+  ],
+  /* ---------------- 行李清單（工具頁「行李」，可打勾） ---------------- */
+  packing: [
+    { title: "證件與錢包", items: [
+      { id: "p-passport", n: "護照", note: "效期要超過回國日" },
+      { id: "p-cash", n: "日圓現鈔", note: "迪士尼限定車票、攤販只收現金" },
+      { id: "p-card", n: "信用卡" },
+      { id: "p-atm", n: "開通海外提款的金融卡", note: "出發前先開通海外提款" },
+      { id: "p-esim", n: "eSIM／網卡 QR Code", note: "截圖或列印存起來，沒網路也能掃" },
+      { id: "p-photo", n: "備用大頭貼" }
+    ] },
+    { title: "1 月保暖衣物", items: [
+      { id: "p-heat", n: "發熱衣／發熱褲", note: "洋蔥式穿搭的第一層" },
+      { id: "p-coat", n: "易穿脫厚外套", note: "室內很熱，要方便脫" },
+      { id: "p-scarf", n: "圍巾" },
+      { id: "p-hat", n: "毛帽" },
+      { id: "p-glove", n: "手套" },
+      { id: "p-shoes", n: "好走的鞋", note: "每天走很多路" }
+    ] },
+    { title: "洗漱與保養", items: [
+      { id: "p-tooth", n: "牙刷牙膏" },
+      { id: "p-lotion", n: "高保濕乳液／護唇膏", note: "冬天很乾" },
+      { id: "p-med", n: "個人常備藥" },
+      { id: "p-feet", n: "休足時間", note: "走完一天的路用" },
+      { id: "p-lens", n: "隱形眼鏡" }
+    ] },
+    { title: "3C 與雜物", items: [
+      { id: "p-bank", n: "行動電源", note: "要放隨身行李，不能託運" },
+      { id: "p-cable", n: "充電線" },
+      { id: "p-umb", n: "折疊傘" },
+      { id: "p-bag", n: "折疊購物袋", note: "買很多時可以多一個袋子" }
+    ] }
+  ],
+
+  /* ---------------- 常用網址（工具頁「網址」） ---------------- */
+  links: [
+    { n: "Visit Japan Web", note: "入境審查與海關申報，出發前先填好", url: "https://vjw-lp.digital.go.jp/zh-hant/", icon: "plan" },
+    { n: "東京迪士尼官網", note: "門票、營業時間、表演資訊", url: "https://www.tokyodisneyresort.jp/tc/", icon: "castle" },
+    { n: "JR 東日本 ／ N'EX 訂票", note: "えきねっと，N'EX 來回成田", url: "https://www.eki-net.com/Personal/top/index", icon: "train" },
+    { n: "tenki.jp 新宿天氣預報", note: "出門前看氣溫和降雨", url: "https://tenki.jp/forecast/3/16/4410/13104/", icon: "home" }
   ]
 };
