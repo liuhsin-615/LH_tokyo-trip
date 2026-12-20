@@ -238,17 +238,10 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     if (/相鉄|東新宿|飯店/.test(s)) return "hotel";
     return "day-" + day;
   }
-  var HOTEL_Q = T.hotel.q;
-  function originFor(d, idx) {
-    for (var j = idx - 1; j >= 0; j--) { var p = d.items[j]; if (p.map !== false && (p.q || p.n)) return { q: p.q || p.n, n: p.n }; }
-    return d.id > 1 ? { q: HOTEL_Q, n: T.hotel.name } : null;
-  }
-  function dirBtn(d, it, idx) {
+  function dirBtn(d, it) {
     if (it.map === false) return "";
-    var dest = it.q || it.n, o = originFor(d, idx);
-    if (o && o.q === dest) return "";
-    var url = "https://www.google.com/maps/dir/?api=1" + (o ? "&origin=" + encodeURIComponent(o.q) : "") + "&destination=" + encodeURIComponent(dest) + "&travelmode=transit";
-    var label = "大眾運輸路線：" + (o ? o.n + " → " : "目前位置 → ") + it.n;
+    var url = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(it.q || it.n) + "&travelmode=transit";
+    var label = "從目前位置搭大眾運輸到：" + it.n;
     return '<a class="how" href="' + url + '" target="_blank" rel="noopener" aria-label="' + esc(label) + '" title="' + esc(label) + '">' + ic("train") + '</a>';
   }
   function stopHTML(d, it, idx) {
@@ -263,7 +256,7 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
       (it.note ? '<p style="margin:2px 0 0;font-size:14px">' + esc(it.note) + '</p>' : "") +
       (spots ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">' + spots + '</div>' : "") +
       '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center">' + tags +
-      dirBtn(d, it, idx) + '</div></div></li>';
+      dirBtn(d, it) + '</div></div></li>';
   }
   function renderPlan() {
     var d = T.days[S.day - 1], cnt = { must: 0, want: 0, maybe: 0 };
