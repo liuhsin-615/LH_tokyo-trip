@@ -192,7 +192,8 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     var btn = function (href, icon, bg, bd, title, sub) { return '<a href="' + href + '" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;background:' + bg + ';border:2px solid ' + bd + ';border-radius:22px;box-shadow:0 3px 0 ' + bd + ';padding:12px 14px;min-height:64px"><span style="width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none">' + ic(icon) + '</span><span style="line-height:1.4"><b style="font-size:16px">' + title + '</b><span style="display:block;font-size:13px;font-weight:500">' + sub + '</span></span></a>'; };
     return '<section style="display:grid;gap:12px">' + btn(atm, "atm", "#E6F7EE", "#BFE6D1", "附近可領日幣 ATM（台灣提款卡）", "搜尋附近的 Seven Bank（7-Eleven）ATM") +
       '<div style="margin:-4px 4px 0;font-size:13px;line-height:1.55;color:#7F6A5A">出發前記得先在台灣的銀行開通「海外提款」（國外提款功能和磁條密碼）。也可以改找 <a href="' + post + '" target="_blank" rel="noopener" style="font-weight:900;border-bottom:2px dotted #5E9FD4">日本郵局 ATM</a>。</div>' +
-      btn(wc, "wc", "#E3F1FD", "#BCDDF7", "附近廁所", "搜尋附近的公廁、車站、百貨公司廁所") + '</section>';
+      btn(wc, "wc", "#E3F1FD", "#BCDDF7", "附近廁所", "搜尋附近的公廁、車站、百貨公司廁所") +
+      btn("https://maps.app.goo.gl/SiRVEVDWjwcxNLLw5?g_st=i", "wc", "#EFEAF9", "#D9CBF2", "東京 17 座特色公廁（大師設計清單）", "澀谷・原宿・代代木一帶，Day 1 與 Day 6 逛街時可順路去！") + '</section>';
   }
   function renderHome() {
     var h = T.hotel, c = T.crowd;
@@ -313,10 +314,10 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     return pts;
   }
   function liveHTML() {
-    var yahoo = "https://transit.yahoo.co.jp/", gm = "https://www.google.com/maps/dir/?api=1&travelmode=transit";
-    var b = function (href, t, sub, bg, bd) { return '<a href="' + href + '" target="_blank" rel="noopener" style="flex:1 1 150px;display:flex;align-items:center;gap:10px;background:' + bg + ';border:2px solid ' + bd + ';border-radius:20px;box-shadow:0 3px 0 ' + bd + ';padding:8px 12px;min-height:58px">' + ic("train") + '<span style="line-height:1.35"><b style="font-size:15px">' + t + '</b><span style="display:block;font-size:12.5px;font-weight:500">' + sub + '</span></span></a>'; };
-    return '<section style="margin:6px 0 4px"><div style="font-weight:900;margin-bottom:8px">查即時班次／轉乘</div><div style="display:flex;flex-wrap:wrap;gap:10px">' +
-      b(gm, "Google Maps 大眾運輸", "輸入起點和終點，看現在的班次", "#FFF0B3", "#EFC94F") + b(yahoo, "Yahoo!乗換案内", "日本人常用，轉乘最準", "#E3F1FD", "#BCDDF7") + '</div>' +
+    var gm = "https://www.google.com/maps/dir/?api=1&travelmode=transit";
+    return '<section style="margin:6px 0 4px"><div style="font-weight:900;margin-bottom:8px">查即時班次／轉乘</div>' +
+      '<a href="' + gm + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:10px;background:#FFF0B3;border:2px solid #EFC94F;border-radius:999px;box-shadow:0 3px 0 #EFC94F;padding:8px 16px;min-height:54px;font-weight:900;font-size:17px">' + ic("train") + 'Google Maps</a>' +
+      '<p style="margin:6px 4px 0;font-size:12.5px;color:#7F6A5A">輸入起點和終點，就能看現在的班次與轉乘。</p>' +
       '<details style="margin-top:10px;background:#fff;border:2px solid #E8DCCF;border-radius:18px;padding:8px 14px"><summary style="font-weight:900;cursor:pointer;min-height:36px;display:flex;align-items:center">怎麼看月台與轉乘</summary>' +
       '<ul style="margin:6px 0 4px;padding-left:20px;font-size:14px"><li>搜尋結果裡的「○番線」就是月台號碼，到站後跟著牌子上同樣的號碼走。</li>' +
       '<li>先看「○○方面」，也就是列車往哪個終點，搭反方向會越搭越遠。</li>' +
@@ -335,7 +336,6 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     } else {
       var d = T.days[td - 1], c = DAYC[td - 1], pts = mainPoints(d), cardIds = [], seen = {};
       d.items.forEach(function (it) { var r = routeFor(d.id, it); if (r.indexOf("day-") !== 0 && !seen[r]) { seen[r] = 1; cardIds.push(r); } });
-      var allUrl = "https://www.google.com/maps/dir/" + pts.map(function (p) { return encodeURIComponent(p.q); }).join("/") + "/";
       var legs = "";
       for (var i = 1; i < pts.length; i++) {
         var a = pts[i - 1], b = pts[i];
@@ -350,8 +350,7 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
         '<h3 style="margin:6px 0 0;font-size:23px;font-weight:900;line-height:1.35">' + esc(d.title) + '</h3>' +
         '<div style="margin-top:10px;background:#D6E6F2;color:#2D5F8A;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.55;font-weight:500">' + esc(d.transit) + '</div>' +
         (d.alert ? '<div style="margin-top:8px;background:#FFE6D4;color:#8F4A1B;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.55;font-weight:700">' + esc(d.alert) + '</div>' : "") + '</section>' +
-        '<a href="' + allUrl + '" target="_blank" rel="noopener" style="margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;background:#FFF0B3;border:2px solid #EFC94F;border-radius:999px;font-weight:900;font-size:16px;box-shadow:0 3px 0 #EFC94F;padding:6px 16px">' + ic("train") + '一鍵開啟當天全部路線圖<span class="cap" style="background:#fff;border-color:#EFC94F;padding:0 10px;font-size:12.5px">' + pts.length + ' 個點</span></a>' +
-        '<p style="margin:6px 4px 0;font-size:12.5px;color:#7F6A5A">Google Maps 會把當天的點依序標出來。要看搭車方式，點下面每一段的車子圖示。</p>' +
+        (d.myMap ? '<a href="' + esc(d.myMap) + '" target="_blank" rel="noopener" style="margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;background:#FFF0B3;border:2px solid #EFC94F;border-radius:999px;font-weight:900;font-size:16px;box-shadow:0 3px 0 #EFC94F;padding:6px 16px">' + ic("pin") + '開啟當天 My Maps 地圖</a>' : "") +
         '<h2 style="margin:28px 0 12px">一段一段怎麼搭</h2><ol style="list-style:none;margin:0;padding:0;display:grid;gap:10px">' + legs + '</ol>' +
         (cards ? '<h2 style="margin:32px 0 14px">這天會用到</h2><section style="display:grid;gap:22px">' + cards + '</section>' : "") +
         '<a class="how" style="margin-top:22px;padding:2px 14px 2px 10px" href="#plan/' + d.id + '">' + ic("plan") + '回 Day ' + d.id + ' 行程</a>';
