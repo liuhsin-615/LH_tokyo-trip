@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFBEE">
-<title>東京 8 日 7 夜自由行手冊</title>
+<title>縵縵跟展展的東京自由行</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -12,7 +12,6 @@
 body{margin:0;background:#FFFBEE;font-family:"Zen Maru Gothic","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#685242;line-height:1.65;-webkit-text-size-adjust:100%}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-html[data-theme="dark"]{filter:invert(1) hue-rotate(180deg);background:#FFFBEE}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #5E9FD4;outline-offset:2px;border-radius:10px}
@@ -26,19 +25,21 @@ h2::before{content:"";width:12px;height:12px;border-radius:50%;background:#FFBBC
 .tape{position:absolute;height:22px;border-radius:3px;opacity:.9}
 .top{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 0 8px}
 .brand{font-weight:900;font-size:17px;display:flex;align-items:center;gap:8px}
-.themebtn{border:2px solid #E8DCCF;background:#fff;border-radius:999px;font-size:14px;font-weight:700;padding:3px 14px}
 .page{display:none}.page.on{display:block}
 
 /* 底部導覽列（固定在螢幕最下面）*/
-.nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:560px;z-index:30;display:flex;background:#fff;border-top:2px solid #E8DCCF;border-radius:24px 24px 0 0;padding:8px 6px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(104,82,66,.08)}
+.nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:560px;z-index:30;display:flex;background:#fff;border-top:2px solid #E8DCCF;border-radius:24px 24px 0 0;padding:8px 6px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(104,82,66,.08);transition:transform .3s ease}
+.nav.hide{transform:translate(-50%,115%)}
 .nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;min-height:52px}
 .nav a b{width:48px;height:30px;border-radius:999px;display:grid;place-items:center;transition:background .2s}
 .nav a.on{font-weight:900}
 .fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:29;display:none;align-items:center;gap:6px;background:#FFF0B3;border:2px solid #EFC94F;border-radius:999px;padding:8px 18px;font-weight:900;box-shadow:0 3px 0 #EFC94F,0 8px 18px rgba(104,82,66,.18);min-height:44px;white-space:nowrap}
 .fab.on{display:inline-flex}
+.fab{transition:bottom .3s ease}
+body.nav-hide .fab{bottom:calc(16px + env(safe-area-inset-bottom))}
 
 /* 首頁 */
-.hero h1{margin:2px 0 0;font-size:56px;line-height:1.2;font-weight:900;color:#E4738F;letter-spacing:.02em}
+.hero h1{margin:2px 0 0;font-size:clamp(40px,12.5vw,56px);line-height:1.2;font-weight:900;color:#E4738F;letter-spacing:.02em}
 .ticket{position:relative;border:2px solid;border-radius:22px;overflow:hidden}
 .ticket .cut{position:relative;border-top:2.5px dashed;margin:0 10px}
 .ticket .cut i{position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:#FFFBEE;border:2px solid}
@@ -70,7 +71,8 @@ h2::before{content:"";width:12px;height:12px;border-radius:50%;background:#FFBBC
 .pm .sc{border-left-color:#FFBBCE}.pw .sc{border-left-color:#EFC94F}
 .nm{font-weight:900;font-size:16.5px;line-height:1.45;border-bottom:2px dotted #5E9FD4;overflow-wrap:anywhere}
 .spot{display:inline-block;background:#D6E6F2;color:#2D5F8A;border-radius:999px;padding:0 12px;font-size:13.5px;font-weight:700}
-.how{display:inline-flex;align-items:center;gap:5px;background:#fff;border:2px solid #5E9FD4;color:#2D5F8A;border-radius:999px;padding:2px 12px 2px 8px;font-weight:900;font-size:13px;min-height:32px;box-shadow:0 2px 0 #A9CBE4}
+.how{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:#fff;border:2px solid #5E9FD4;color:#2D5F8A;border-radius:999px;padding:2px 12px 2px 8px;font-weight:900;font-size:13px;min-height:32px;box-shadow:0 2px 0 #A9CBE4}
+.sc .how{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;margin-left:auto}
 .how svg.i{width:16px;height:16px;stroke:#2D5F8A}
 .how:active{transform:translateY(2px);box-shadow:none}
 
@@ -111,7 +113,6 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
 <div class="shell">
   <header class="top">
     <div class="brand" id="brand"></div>
-    <button class="themebtn" id="themeBtn" type="button" aria-label="切換深色或淺色版面">深色</button>
   </header>
   <main>
     <section class="page" id="page-home" aria-label="總覽"></section>
@@ -172,11 +173,6 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
   $("#brand").innerHTML = ic("sakura", "fill:#FFBBCE") + "東京自由行手冊";
   $("#nav").innerHTML = TABS.map(function (t) { return '<a href="#' + t[0] + '" data-tab="' + t[0] + '" data-bg="' + t[3] + '"><b>' + ic(t[2]) + '</b>' + t[1] + '</a>'; }).join("");
 
-  var themeBtn = $("#themeBtn"), root = document.documentElement;
-  function applyTheme(t) { root.setAttribute("data-theme", t); themeBtn.textContent = t === "dark" ? "淺色" : "深色"; }
-  applyTheme(store.get("theme", "light"));
-  themeBtn.addEventListener("click", function () { var t = root.getAttribute("data-theme") === "dark" ? "light" : "dark"; applyTheme(t); store.set("theme", t); });
-
   /* ---------- 狀態 ---------- */
   var S = { day: 1, pri: { must: true, want: true, maybe: true }, origin: null, pendingStop: null };
   S.origin = store.get("origin", null);
@@ -201,15 +197,16 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     var pct = function (a, b) { return b ? Math.round(a / b * 100) : 0; };
     $("#page-home").innerHTML =
       '<section class="hero" style="margin-top:10px;padding:4px 4px 0"><div style="font-weight:700;font-size:15px;color:#7F6A5A">2027 自由行手冊</div>' +
-      '<h1>東京<br>8 日 7 夜</h1>' +
+      '<h1>縵縵跟展展的<br>東京自由行</h1>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><span class="cap" style="background:#E6F7EE;border-color:#BFE6D1">1/6（三）出發</span><span class="cap" style="background:#E3F1FD;border-color:#BCDDF7">1/13（三）回家</span><span class="cap" style="background:#EFEAF9;border-color:#D9CBF2">自由行</span></div></section>' +
       '<h2 style="margin-top:34px">航班</h2><section style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">' + ticket(T.flights[0], "#E3F1FD", "#BCDDF7") + ticket(T.flights[1], "#EFEAF9", "#D9CBF2") + '</section>' +
       '<h2 style="margin-top:36px">住宿</h2><article style="position:relative;background:#FFE8DF;border:2px solid #FFC9B5;border-radius:24px;box-shadow:0 3px 0 #FFC9B5;padding:16px 18px">' +
       '<div class="tape" style="width:64px;right:22px;top:-11px;background:#D6E6F2;transform:rotate(-4deg)"></div>' +
       '<div style="display:flex;gap:12px;align-items:flex-start"><div style="width:46px;height:46px;border-radius:16px;background:#fff;display:grid;place-items:center;flex:none">' + ic("home", "width:26px;height:26px") + '</div>' +
       '<div><div style="font-size:20px;font-weight:900;line-height:1.35">相鉄フレッサイン<br>東新宿駅前</div><div style="font-size:14px;margin-top:2px">1/6 入住　1/13 退房</div></div></div>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><span class="cap" style="background:#fff;border-color:#FFC9B5">7 晚</span><span class="cap" style="background:#D6E6F2;border-color:#A9CBE4">東新宿站 B2 出口，走 1 分</span></div>' +
-      '<a href="' + mapUrl(h.q) + '" target="_blank" rel="noopener" style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;background:#fff;border:2px solid #A9CBE4;border-radius:999px;font-weight:900;box-shadow:0 2px 0 #A9CBE4">' + ic("pin", "stroke:#2D5F8A") + '在 Google Maps 開啟</a></article>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><span class="cap" style="background:#fff;border-color:#FFC9B5">7 晚</span><span class="cap" style="background:#D6E6F2;border-color:#A9CBE4">東新宿站 B2 出口，走 1 分</span>' +
+      '<a href="' + mapUrl(h.q) + '" target="_blank" rel="noopener" aria-label="在 Google Maps 開啟相鉄フレッサイン 東新宿駅前" style="margin-left:auto;width:44px;height:44px;display:grid;place-items:center;background:#fff;border:2px solid #A9CBE4;border-radius:50%;box-shadow:0 2px 0 #A9CBE4">' + ic("pin", "stroke:#2D5F8A") + '</a></div>' +
+      '</article>' +
       '<h2 style="margin-top:40px">準備進度</h2><section style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">' +
       '<a href="#book" style="display:block;background:#EFEAF9;border:2px solid #D9CBF2;border-radius:22px;box-shadow:0 3px 0 #D9CBF2;padding:12px 14px"><span class="cap" style="background:#fff;border-color:#D9CBF2;font-weight:900">預約</span>' +
       '<div style="font-weight:900;font-size:26px;line-height:1.3;margin-top:4px">' + bd + ' <span style="font-size:14px;font-weight:700">/ ' + bookIds.length + ' 已訂</span></div>' +
@@ -238,6 +235,19 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     if (/相鉄|東新宿|飯店/.test(s)) return "hotel";
     return "day-" + day;
   }
+  var HOTEL_Q = T.hotel.q;
+  function originFor(d, idx) {
+    for (var j = idx - 1; j >= 0; j--) { var p = d.items[j]; if (p.map !== false && (p.q || p.n)) return { q: p.q || p.n, n: p.n }; }
+    return d.id > 1 ? { q: HOTEL_Q, n: T.hotel.name } : null;
+  }
+  function dirBtn(d, it, idx) {
+    if (it.map === false) return "";
+    var dest = it.q || it.n, o = originFor(d, idx);
+    if (o && o.q === dest) return "";
+    var url = "https://www.google.com/maps/dir/?api=1" + (o ? "&origin=" + encodeURIComponent(o.q) : "") + "&destination=" + encodeURIComponent(dest) + "&travelmode=transit";
+    var label = "大眾運輸路線：" + (o ? o.n + " → " : "目前位置 → ") + it.n;
+    return '<a class="how" href="' + url + '" target="_blank" rel="noopener" aria-label="' + esc(label) + '" title="' + esc(label) + '">' + ic("train") + '</a>';
+  }
   function stopHTML(d, it, idx) {
     var p = it.p || "must", P = PRI[p], tags = "";
     if (it.tr) tags += '<span class="cap c-sk" style="font-size:12.5px;padding:0 10px;line-height:1.55">' + esc(it.tr) + '</span>';
@@ -250,7 +260,7 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
       (it.note ? '<p style="margin:2px 0 0;font-size:14px">' + esc(it.note) + '</p>' : "") +
       (spots ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">' + spots + '</div>' : "") +
       '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center">' + tags +
-      '<a class="how" href="#transit/' + routeFor(d.id, it) + '" data-from="' + d.id + ':' + idx + '">' + ic("train") + '怎麼去</a></div></div></li>';
+      dirBtn(d, it, idx) + '</div></div></li>';
   }
   function renderPlan() {
     var d = T.days[S.day - 1], cnt = { must: 0, want: 0, maybe: 0 };
@@ -391,6 +401,16 @@ footer{text-align:center;color:#7F6A5A;font-size:12.5px;padding:24px 0 0}
     else window.scrollTo(0, 0);
   }
   document.addEventListener("click", function (e) { if (e.target.closest("[data-back], #fab")) S.backFlag = true; });
+  var lastY = window.scrollY, navEl = $("#nav");
+  function setNav(hide) { navEl.classList.toggle("hide", hide); document.body.classList.toggle("nav-hide", hide); }
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY, dy = y - lastY;
+    if (Math.abs(dy) < 8) return;
+    var atEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 4;
+    if (dy > 0 && y > 60 && !atEnd) setNav(true); else if (dy < 0 || y <= 60 || atEnd) setNav(false);
+    lastY = y;
+  }, { passive: true });
+  window.addEventListener("hashchange", function () { setNav(false); });
   window.addEventListener("hashchange", route);
   route();
 })();
